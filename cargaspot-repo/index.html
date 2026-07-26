@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CargaSpot — Red de transportistas de carga verificados en México</title>
+<meta name="description" content="Encuentra empresas de autotransporte de carga verificadas para operaciones spot, dedicadas y especializadas en México. Compara cobertura, equipo y calificación; contacta directo, sin comisiones.">
+<meta property="og:title" content="CargaSpot — Transportistas de carga verificados en México">
+<meta property="og:description" content="Busca por origen, destino y tipo de carga. Resultados ordenados por calificación, con contacto directo.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0A2540">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A2540'/%3E%3Cpath d='M32 12c-8 0-14 6.3-14 14 0 10.5 14 26 14 26s14-15.5 14-26c0-7.7-6-14-14-14z' fill='%23fff'/%3E%3Ccircle cx='32' cy='26' r='5.4' fill='%23E8501F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ CARGASPOT v2 — Sistema de diseño ============
+   Paleta: azul marino industrial (confianza, señalización nocturna)
+           + naranja de seguridad vial (acción) sobre base clara.
+   Tipos:  Archivo (display, ADN de rotulación) · Inter (texto/UI)
+           · IBM Plex Mono (datos, etiquetas técnicas).           */
+:root{
+  --ink:#0B1B2B;
+  --navy:#0A2540;
+  --navy-2:#0E3A63;
+  --navy-3:#155083;
+  --blue:#2E6DA4;
+  --accent:#E8501F;
+  --accent-dark:#BF3D11;
+  --paper:#FFFFFF;
+  --mist:#F4F7FA;
+  --steel:#E9EEF4;
+  --line:#D9E2EC;
+  --slate:#51647B;
+  --muted:#7C8DA1;
+  --ok:#178A5B;
+  --r-lg:18px; --r-md:13px; --r-sm:9px;
+  --shadow-lg:0 24px 60px rgba(10,37,64,.13);
+  --shadow-md:0 10px 30px rgba(10,37,64,.10);
+  --nav-h:76px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} }
+body{font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.65;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;}
+h1,h2,h3,h4{font-family:'Archivo',sans-serif;letter-spacing:-0.015em;line-height:1.12;color:var(--navy);font-weight:800;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;}
+img,svg{display:block;max-width:100%;}
+::selection{background:var(--accent);color:#fff;}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:4px;}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px;}
+.mono{font-family:'IBM Plex Mono',monospace;}
+section{scroll-margin-top:calc(var(--nav-h) + 14px);}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--accent);border-radius:2px;}
+.section-head{max-width:640px;margin-bottom:48px;}
+.section-head h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:14px;}
+.section-head p{color:var(--slate);font-size:16.5px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;font-size:15px;padding:15px 26px;border-radius:11px;border:1.5px solid transparent;cursor:pointer;transition:transform .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease;white-space:nowrap;}
+.btn:active{transform:translateY(1px);}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 26px rgba(232,80,31,.32);}
+.btn-primary:hover{background:var(--accent-dark);}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.38);}
+.btn-ghost:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.6);}
+.btn-navy{background:var(--navy);color:#fff;}
+.btn-navy:hover{background:var(--navy-2);}
+.btn-line{background:#fff;color:var(--navy);border-color:var(--line);}
+.btn-line:hover{border-color:var(--navy);}
+/* ---------- Reveal (solo con JS activo: sin JS todo es visible) ---------- */
+.js .rv{opacity:0;transform:translateY(20px);transition:opacity .6s cubic-bezier(.2,.6,.2,1),transform .6s cubic-bezier(.2,.6,.2,1);transition-delay:var(--d,0ms);}
+.js .rv.in{opacity:1;transform:none;}
+@media (prefers-reduced-motion:reduce){
+  .js .rv{opacity:1;transform:none;transition:none;}
+  .marquee-track{animation:none !important;}
+  .pulse-ring{animation:none !important;display:none;}
+  .corr-path{animation:none !important;}
+}
+/* ================= NAV ================= */
+.nav-outer{position:sticky;top:0;z-index:90;height:var(--nav-h);display:flex;align-items:center;background:rgba(255,255,255,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(217,226,236,.7);}
+.nav{display:flex;align-items:center;gap:10px;width:100%;max-width:1240px;margin:0 auto;padding:0 24px;}
+.brand{display:flex;align-items:center;gap:11px;margin-right:8px;}
+.brand-badge{width:38px;height:38px;border-radius:11px;background:var(--navy);display:flex;align-items:center;justify-content:center;color:#fff;flex:0 0 auto;}
+.brand-badge svg{width:19px;height:19px;}
+.brand-word{font-family:'Archivo',sans-serif;font-weight:800;font-size:19px;color:var(--navy);line-height:1;}
+.brand-word em{font-style:normal;color:var(--accent);}
+.brand-tag{font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-top:4px;}
+.nav-links{display:flex;align-items:center;gap:2px;margin-left:auto;}
+.nav-link{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--slate);padding:10px 14px;border-radius:9px;background:none;border:none;cursor:pointer;position:relative;}
+.nav-link:hover{background:var(--steel);color:var(--navy);}
+.nav-link.act{color:var(--accent);}
+.nav-link .car{width:9px;height:9px;transition:transform .2s ease;}
+.has-sub{position:relative;}
+.has-sub.open .car{transform:rotate(180deg);}
+.sub{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(6px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lg);padding:8px;min-width:238px;opacity:0;visibility:hidden;transition:opacity .18s ease,transform .18s ease;}
+.has-sub.open .sub,.has-sub:focus-within .sub{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);}
+@media (hover:hover){ .has-sub:hover .sub{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);} }
+.sub a{display:flex;flex-direction:column;gap:1px;padding:10px 13px;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--navy);}
+.sub a small{font-weight:500;font-size:12px;color:var(--muted);}
+.sub a:hover{background:var(--mist);}
+.nav-cta{margin-left:10px;padding:11px 20px;font-size:13.5px;border-radius:9px;}
+.nav-burger{display:none;margin-left:auto;background:none;border:1.5px solid var(--line);border-radius:9px;width:44px;height:44px;cursor:pointer;color:var(--navy);align-items:center;justify-content:center;}
+.m-panel{display:none;position:fixed;top:var(--nav-h);left:0;right:0;bottom:0;background:rgba(10,37,64,.35);z-index:89;}
+.m-panel.open{display:block;}
+.m-sheet{background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow-lg);padding:14px 20px 22px;display:flex;flex-direction:column;gap:2px;max-height:calc(100vh - var(--nav-h));overflow:auto;}
+.m-sheet a{padding:13px 12px;border-radius:10px;font-weight:600;font-size:15.5px;color:var(--navy);display:flex;justify-content:space-between;align-items:center;}
+.m-sheet a small{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;}
+.m-sheet a:hover{background:var(--mist);}
+.m-sheet .btn{margin-top:12px;}
+@media (max-width:960px){
+  .nav-links{display:none;}
+  .nav-burger{display:flex;}
+}
+/* ================= HERO ================= */
+.hero{position:relative;background:linear-gradient(168deg,#081C33 0%,var(--navy) 46%,#0E3A63 100%);overflow:hidden;color:#fff;}
+.hero-scene{position:absolute;inset:0;width:100%;height:100%;}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,600px) 1fr;gap:24px;padding:92px 24px 40px;max-width:1160px;margin:0 auto;}
+.hero-copy{position:relative;z-index:3;}
+.hero-chip{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:100px;padding:8px 18px 8px 9px;font-size:12.5px;font-weight:500;color:rgba(255,255,255,.88);margin-bottom:26px;}
+.hero-chip .ic{width:24px;height:24px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+.hero-chip .ic svg{width:12px;height:12px;color:#fff;}
+.hero h1{font-size:clamp(32px,4.8vw,54px);font-weight:900;color:#fff;margin-bottom:18px;letter-spacing:-0.02em;}
+.hero h1 em{font-style:normal;color:#FFB496;}
+.hero .lead{font-size:17px;color:rgba(255,255,255,.75);max-width:520px;margin-bottom:32px;}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-bottom:18px;}
+.hero-proof{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:rgba(255,255,255,.6);}
+.hero-proof span{display:flex;align-items:center;gap:6px;}
+.hero-proof svg{width:13px;height:13px;color:#5FC79A;flex:0 0 auto;}
+.hero-vis{position:relative;z-index:2;align-self:end;justify-self:end;width:100%;max-width:600px;display:flex;flex-direction:column;}
+.truck-svg{width:100%;height:auto;margin-top:14px;}
+.hot-routes{margin-left:auto;width:312px;background:rgba(13,42,72,.72);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:16px;padding:16px 16px 14px;box-shadow:0 30px 60px rgba(4,16,30,.4);}
+.hot-routes .hr-title{display:flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6);}
+.hot-routes .hr-title .dot{width:7px;height:7px;border-radius:50%;background:#5FC79A;box-shadow:0 0 0 4px rgba(95,199,154,.18);}
+.hr-row{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:9px 12px;margin-top:8px;color:#fff;font-size:12.5px;font-weight:600;cursor:pointer;font-family:'IBM Plex Mono',monospace;transition:background .15s ease,border-color .15s ease;}
+.hr-row:hover{background:var(--accent);border-color:var(--accent);}
+.hr-row .hr-n{font-size:10px;color:rgba(255,255,255,.55);font-weight:500;white-space:nowrap;}
+.hr-row:hover .hr-n{color:rgba(255,255,255,.85);}
+@media (max-width:1040px){ .hot-routes{display:none;} }
+@media (max-width:860px){ .hero-vis{max-width:440px;justify-self:center;margin-top:8px;} }
+.hero-stats-band{position:relative;z-index:3;border-top:1px solid rgba(255,255,255,.14);background:rgba(6,21,38,.92);}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding:26px 0 22px;}
+.stat b{display:block;font-weight:800;font-size:clamp(22px,2.6vw,30px);color:#fff;line-height:1.1;}
+.stat b i{font-style:normal;font-size:.62em;font-weight:700;color:rgba(255,255,255,.66);margin-left:2px;}
+.stat > span{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.55);display:block;margin-top:5px;line-height:1.5;}
+.hero-source{font-size:11px;color:rgba(255,255,255,.38);padding:0 0 18px;}
+@media (max-width:860px){ .hero-stats{grid-template-columns:1fr 1fr;gap:20px;} .hero-grid{grid-template-columns:1fr;padding-top:70px;} }
+/* ================= MARQUEE ================= */
+.marquee-band{background:var(--navy);border-top:1px solid rgba(255,255,255,.08);padding:20px 0 26px;position:relative;z-index:3;}
+.marquee-label{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.42);text-align:center;margin-bottom:16px;}
+.marquee{overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);}
+.marquee-track{display:flex;align-items:center;gap:64px;width:max-content;animation:marq 34s linear infinite;padding-right:64px;}
+.marquee:hover .marquee-track{animation-play-state:paused;}
+@keyframes marq{to{transform:translateX(-50%);}}
+.mk{font-family:'Archivo',sans-serif;font-weight:800;font-size:15px;letter-spacing:.02em;color:rgba(255,255,255,.5);white-space:nowrap;display:flex;align-items:center;gap:9px;}
+.mk svg{width:14px;height:14px;opacity:.7;}
+.mk.alt{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:13px;letter-spacing:.1em;}
+.mk.ital{font-style:italic;font-weight:900;}
+/* ================= SECTOR ================= */
+#sector{padding:104px 0 96px;background:var(--paper);}
+.sector-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:start;}
+@media (max-width:920px){ .sector-grid{grid-template-columns:1fr;gap:40px;} }
+.sector-copy p{color:var(--slate);font-size:16px;margin-bottom:16px;}
+.sector-copy p strong{color:var(--navy);font-weight:700;}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media (max-width:520px){ .tiles{grid-template-columns:1fr;} }
+.tile{background:var(--mist);border:1px solid var(--line);border-radius:var(--r-md);padding:20px 20px 17px;}
+.tile b{display:block;font-weight:800;font-size:27px;color:var(--navy);line-height:1.05;}
+.tile b i{font-style:normal;font-size:.6em;font-weight:700;color:var(--slate);}
+.tile > span{font-size:12.5px;color:var(--slate);display:block;margin-top:7px;line-height:1.5;}
+.tile.warn{background:#FDF3EE;border-color:#F3D5C6;}
+.tile.warn b{color:var(--accent-dark);}
+.propbar-wrap{margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:22px;}
+.propbar-title{font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:14px;}
+.propbar{display:flex;height:22px;border-radius:5px;overflow:hidden;gap:2px;background:var(--paper);}
+.propbar .seg{height:100%;}
+.propbar .seg:last-child{border-radius:0 5px 5px 0;}
+.propbar .seg:first-child{border-radius:5px 0 0 5px;}
+.seg-a{background:#0E3A63;flex:0 0 80%;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font-size:11px;font-weight:700;font-family:'IBM Plex Mono',monospace;}
+.seg-b{background:#BAD0E5;flex:1;}
+.leg{display:flex;flex-direction:column;gap:8px;margin-top:14px;}
+.leg li{display:flex;align-items:baseline;gap:9px;font-size:13px;color:var(--slate);list-style:none;}
+.leg .sw{width:11px;height:11px;border-radius:3.5px;flex:0 0 auto;transform:translateY(1.5px);}
+.leg b{color:var(--navy);font-weight:700;}
+.propbar-note{font-size:11.5px;color:var(--muted);margin-top:12px;}
+.sources-line{margin-top:30px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;line-height:1.7;}
+.sources-line a{color:var(--blue);text-decoration:underline;text-underline-offset:2px;}
+/* ================= PASOS ================= */
+#como-funciona{padding:96px 0;background:var(--mist);}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:paso;}
+@media (max-width:820px){ .pasos{grid-template-columns:1fr;} }
+.paso{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:28px 26px 26px;overflow:hidden;}
+.paso::after{content:"0" counter(paso);counter-increment:paso;position:absolute;right:14px;top:6px;font-family:'Archivo',sans-serif;font-weight:900;font-size:64px;color:var(--steel);line-height:1;z-index:0;}
+.paso>*{position:relative;z-index:1;}
+.paso .p-ic{width:46px;height:46px;border-radius:13px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:18px;}
+.paso .p-ic svg{width:21px;height:21px;}
+.paso h3{font-size:17.5px;margin-bottom:8px;}
+.paso p{font-size:14px;color:var(--slate);}
+.pasos-note{margin-top:22px;display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--slate);}
+.pasos-note svg{width:15px;height:15px;color:var(--ok);flex:0 0 auto;}
+.pasos-note b{color:var(--navy);}
+/* ================= BUSCADOR ================= */
+#buscador{padding:96px 0;background:linear-gradient(180deg,var(--mist) 0%,#fff 30%);}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-lg);overflow:hidden;}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:19px 28px;background:var(--navy);color:#fff;}
+.panel-head b{font-size:14px;font-weight:700;display:flex;align-items:center;gap:9px;}
+.panel-head b svg{width:15px;height:15px;color:#FFB496;}
+.panel-head .count{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:rgba(255,255,255,.65);}
+.s-form{padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:18px 22px;}
+.s-form .full{grid-column:1 / -1;}
+@media (max-width:720px){ .s-form{grid-template-columns:1fr;padding:22px;} .s-form .full{grid-column:auto;} }
+.f-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;}
+.f-label{font-size:12.5px;font-weight:600;color:var(--slate);display:block;}
+.f-req{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
+.f-req.hot{color:var(--accent);}
+.swap-btn{display:inline-flex;align-items:center;gap:5px;background:var(--steel);border:none;border-radius:100px;padding:4px 11px;font-size:11px;font-weight:700;color:var(--navy);cursor:pointer;}
+.swap-btn:hover{background:var(--line);}
+.swap-btn svg{width:11px;height:11px;}
+select,input[type=text],input[type=email],input[type=tel]{width:100%;height:48px;border:1.5px solid var(--line);background:#fff;padding:0 14px;font-size:14.5px;color:var(--ink);font-family:'Inter',sans-serif;border-radius:10px;appearance:none;-webkit-appearance:none;}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' fill='none' stroke='%2351647B' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px;}
+select:focus,input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3.5px rgba(232,80,31,.13);}
+.s-actions{padding:0 28px 26px;}
+@media (max-width:720px){ .s-actions{padding:0 22px 22px;} }
+.search-btn{width:100%;background:var(--navy);color:#fff;border:none;padding:16px;font-size:15px;font-weight:700;cursor:pointer;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:9px;transition:background .18s ease;}
+.search-btn:hover{background:var(--navy-2);}
+.search-btn svg{width:16px;height:16px;}
+.form-error{font-size:13px;color:var(--accent-dark);font-weight:600;min-height:20px;margin-top:11px;display:flex;align-items:center;gap:7px;}
+.form-error:empty{margin-top:0;}
+.route-meta{display:none;align-items:center;gap:12px;padding:16px 28px;border-top:1px solid var(--line);background:var(--mist);}
+.route-meta .city{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:var(--navy);}
+.route-meta .ln{width:30px;height:1px;background:repeating-linear-gradient(90deg,var(--muted) 0 5px,transparent 5px 9px);}
+.route-meta svg{width:15px;height:15px;color:var(--slate);}
+.route-meta .rm-note{margin-left:auto;font-size:11.5px;color:var(--muted);}
+.rm-local{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:#FFF4EE;border:1px solid #F6D3BF;color:var(--accent-dark);padding:4px 11px;border-radius:100px;font-weight:600;}
+.zone-lbl{flex:1 1 100%;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-top:9px;}
+.zone-lbl:first-child{margin-top:0;}
+.results-wrap{padding:14px 28px 28px;}
+@media (max-width:720px){ .results-wrap{padding:12px 18px 20px;} }
+.r-card{position:relative;border:1px solid var(--line);border-radius:15px;padding:22px 24px;margin-bottom:13px;transition:border-color .18s ease,box-shadow .18s ease;}
+.r-card:hover{border-color:#B9C8D8;box-shadow:var(--shadow-md);}
+.r-top{display:flex;gap:16px;}
+.r-rate{flex:0 0 auto;width:62px;height:50px;border-radius:11px;background:var(--mist);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;}
+.r-rate b{font-family:'Archivo',sans-serif;font-weight:800;font-size:16px;color:var(--navy);line-height:1;}
+.r-rate svg{width:11px;height:11px;color:var(--accent);}
+.r-rate.new{background:#F0F7F3;border-color:#CBE5D7;}
+.r-rate.new b{font-size:10.5px;color:var(--ok);letter-spacing:.04em;}
+.r-name-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;}
+.r-name{font-weight:700;font-size:16.5px;color:var(--ink);}
+.r-pills{display:flex;gap:5px;flex-wrap:wrap;}
+.mod-pill{background:var(--navy);color:#fff;font-size:10px;font-weight:700;letter-spacing:.04em;padding:4.5px 11px;border-radius:100px;white-space:nowrap;text-transform:uppercase;}
+.r-desc{font-size:13.5px;color:var(--slate);margin-top:4px;}
+.tag-row{margin-top:15px;display:flex;flex-wrap:wrap;gap:6px;}
+.tag{font-size:11.5px;font-weight:500;padding:4.5px 11px;border-radius:100px;border:1px solid var(--line);color:var(--slate);background:var(--mist);}
+.tag.hit{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600;}
+.tag.unit{background:#fff;}
+.r-contact{margin-top:15px;padding-top:15px;border-top:1px solid var(--line);display:flex;gap:8px 22px;flex-wrap:wrap;font-size:13.5px;font-weight:600;}
+.r-contact a{color:var(--navy-3);display:flex;align-items:center;gap:7px;}
+.r-contact a:hover{color:var(--accent);}
+.r-contact svg{width:14px;height:14px;flex:0 0 auto;}
+.r-contact .cov{margin-left:auto;color:var(--muted);font-weight:500;font-size:12px;display:flex;align-items:center;gap:6px;}
+.results-bar{display:flex;align-items:center;gap:12px;padding:16px 28px 0;}
+.results-bar .tb-count{font-size:13px;color:var(--slate);font-weight:600;margin-right:auto;}
+.tb-sort-l{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
+#tb-sort{width:auto;height:40px;font-size:13px;padding:0 36px 0 12px;}
+@media (max-width:720px){ .results-bar{flex-wrap:wrap;padding:12px 18px 0;} .results-bar .tb-count{flex:1 1 100%;} }
+.rb-row{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;}
+.rb{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--slate);font-weight:500;}
+.rb svg{width:13px;height:13px;color:var(--muted);flex:0 0 auto;}
+.rb.ok{color:var(--ok);font-weight:600;}
+.rb.ok svg{color:var(--ok);}
+.tag.nat{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600;}
+.ref-pill{font-family:'IBM Plex Mono',monospace;font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:#FFF4EE;border:1px solid #F6D3BF;color:var(--accent-dark);padding:4px 10px;border-radius:100px;white-space:nowrap;}
+.feat-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+.ftag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:4.5px 11px;border-radius:100px;background:#FFF4EE;border:1px solid #F6D3BF;color:#A14D1F;}
+.ftag svg{width:10px;height:10px;flex:0 0 auto;}
+.r-noc{display:flex;align-items:center;gap:8px;color:var(--slate);font-weight:500;font-size:12.5px;}
+.r-noc svg{width:14px;height:14px;color:var(--muted);flex:0 0 auto;}
+.reg-sec{font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:10px;margin:28px 0 16px;}
+.reg-sec::after{content:"";flex:1;height:1px;background:var(--line);}
+.reg-sec:first-child{margin-top:0;}
+.reg-hint{font-size:11.5px;color:var(--muted);margin-top:7px;}
+.r-card.top{border-color:#F1B695;box-shadow:0 8px 26px rgba(232,80,31,.12);margin-top:10px;}
+.top-ribbon{position:absolute;top:-11px;left:20px;background:var(--accent);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:9.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:100px;}
+.more-wrap{text-align:center;padding:10px 0 2px;}
+.empty-state{border:1.5px dashed var(--line);border-radius:15px;padding:46px 24px;text-align:center;}
+.empty-state .t{color:var(--ink);font-weight:700;font-size:15.5px;}
+.empty-state p{color:var(--slate);font-size:14px;margin-top:6px;}
+.empty-state .btn{margin-top:16px;padding:11px 20px;font-size:13.5px;}
+.demo-note{text-align:center;font-size:11.5px;color:var(--muted);margin-top:18px;}
+/* ================= COBERTURA ================= */
+#cobertura{padding:100px 0;background:linear-gradient(165deg,#081C33 0%,var(--navy) 55%,#0C3057 100%);color:#fff;}
+#cobertura .section-head h2{color:#fff;}
+#cobertura .section-head p{color:rgba(255,255,255,.66);}
+.cov-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:start;}
+@media (max-width:960px){ .cov-grid{grid-template-columns:1fr;} }
+.map-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:20px;padding:18px;}
+.map-card svg{width:100%;height:auto;}
+.map-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 8px 2px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.45);flex-wrap:wrap;}
+.hub-dot{fill:#FFB496;}
+.hub-core{fill:#fff;}
+.hub-label{font-family:'IBM Plex Mono',monospace;font-size:9.5px;fill:rgba(255,255,255,.78);letter-spacing:.03em;}
+.corr-path{fill:none;stroke:rgba(255,255,255,.34);stroke-width:1.6;stroke-dasharray:3 7;stroke-linecap:round;animation:dashmove 26s linear infinite;}
+.corr-path.hi{stroke:var(--accent);stroke-width:2.4;stroke-dasharray:5 6;opacity:1;}
+@keyframes dashmove{to{stroke-dashoffset:-600;}}
+.pulse-ring{fill:none;stroke:#FFB496;stroke-width:1.4;opacity:0;transform-box:fill-box;transform-origin:center;animation:pulse 3.2s ease-out infinite;}
+@keyframes pulse{0%{transform:scale(.4);opacity:.85;}70%{transform:scale(2.3);opacity:0;}100%{opacity:0;}}
+.corr-list{display:flex;flex-direction:column;gap:11px;}
+.corr-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:17px 19px;cursor:pointer;transition:background .18s ease,border-color .18s ease;text-align:left;color:#fff;width:100%;}
+.corr-card:hover,.corr-card.on{background:rgba(255,255,255,.1);border-color:rgba(255,180,150,.45);}
+.corr-card .c-top{display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.corr-card b{font-family:'Archivo',sans-serif;font-size:14.5px;font-weight:800;letter-spacing:.01em;}
+.corr-card .c-cities{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:rgba(255,255,255,.55);letter-spacing:.03em;}
+.corr-card p{font-size:12.5px;color:rgba(255,255,255,.62);margin-top:6px;}
+.city-chips{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px;}
+.city-chip{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.85);border-radius:100px;padding:7px 15px;font-size:12.5px;font-weight:600;cursor:pointer;transition:background .15s ease;}
+.city-chip:hover{background:var(--accent);border-color:var(--accent);color:#fff;}
+.cov-hint{font-size:11.5px;color:rgba(255,255,255,.45);margin-top:12px;}
+/* ================= MODALIDADES ================= */
+#modalidades{padding:100px 0 90px;background:#fff;}
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:56px;}
+@media (max-width:860px){ .mods{grid-template-columns:1fr;} }
+.mod-card{border:1px solid var(--line);border-radius:var(--r-lg);padding:28px 26px;position:relative;overflow:hidden;background:linear-gradient(180deg,var(--mist) 0%,#fff 60%);}
+.mod-card .m-ic{width:46px;height:46px;border-radius:13px;background:#fff;border:1px solid var(--line);color:var(--accent);display:flex;align-items:center;justify-content:center;margin-bottom:18px;}
+.mod-card .m-ic svg{width:21px;height:21px;}
+.mod-card h3{font-size:18px;margin-bottom:8px;}
+.mod-card .m-tag{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:10px;}
+.mod-card p{font-size:14px;color:var(--slate);}
+.units-head{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:18px;display:flex;align-items:center;gap:10px;}
+.units-head::after{content:"";flex:1;height:1px;background:var(--line);}
+.units{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;}
+@media (max-width:960px){ .units{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:480px){ .units{grid-template-columns:1fr;} }
+.unit{border:1px solid var(--line);border-radius:var(--r-md);padding:17px 17px 15px;background:#fff;}
+.unit svg{width:40px;height:26px;color:var(--navy);margin-bottom:11px;}
+.unit b{font-size:13.5px;color:var(--navy);display:block;}
+.unit span{font-size:12px;color:var(--slate);display:block;margin-top:3px;line-height:1.5;}
+/* ================= CONFIANZA ================= */
+#confianza{padding:96px 0;background:var(--mist);}
+.conf-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start;}
+@media (max-width:900px){ .conf-grid{grid-template-columns:1fr;} }
+.vsteps{display:flex;flex-direction:column;}
+.vstep{display:flex;gap:18px;padding:20px 0;border-top:1px solid var(--line);}
+.vstep:last-child{border-bottom:1px solid var(--line);}
+.vstep .vs-n{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Archivo',sans-serif;font-weight:800;font-size:14.5px;}
+.vstep h3{font-size:15.5px;margin-bottom:4px;}
+.vstep p{font-size:13.5px;color:var(--slate);}
+.conf-call{background:var(--navy);border-radius:var(--r-lg);padding:30px 30px 26px;color:#fff;position:relative;overflow:hidden;}
+.conf-call::before{content:"";position:absolute;right:-40px;top:-40px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(232,80,31,.35),transparent 70%);}
+.conf-call b.big{font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(30px,3.4vw,40px);display:block;line-height:1;}
+.conf-call .cc-lbl{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.6);display:block;margin-top:8px;}
+.conf-call p{font-size:14px;color:rgba(255,255,255,.75);margin-top:16px;position:relative;}
+.conf-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;position:relative;}
+.conf-badge{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:100px;padding:7px 14px;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.88);}
+.conf-badge svg{width:12px;height:12px;color:#5FC79A;}
+.conf-src{font-size:10.5px;color:rgba(255,255,255,.4);margin-top:16px;position:relative;}
+/* ================= REGISTRO ================= */
+#registro{padding:100px 0;background:#fff;}
+.reg-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:52px;align-items:start;}
+@media (max-width:920px){ .reg-grid{grid-template-columns:1fr;gap:36px;} }
+.reg-pitch>p{color:var(--slate);font-size:15.5px;margin-top:12px;}
+.reg-pitch ul{list-style:none;margin-top:22px;}
+.reg-pitch li{display:flex;gap:11px;padding:13px 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink);}
+.reg-pitch li:last-child{border-bottom:1px solid var(--line);}
+.reg-pitch li svg{width:17px;height:17px;color:var(--accent);flex:0 0 auto;margin-top:2px;}
+.reg-mini{margin-top:22px;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:8px;}
+.reg-mini svg{width:14px;height:14px;color:var(--ok);flex:0 0 auto;}
+.reg-card{background:var(--mist);border:1px solid var(--line);border-radius:20px;padding:30px;}
+@media (max-width:520px){ .reg-card{padding:22px;} }
+.reg-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media (max-width:560px){ .reg-two{grid-template-columns:1fr;} }
+.reg-field{margin-bottom:19px;}
+.check-group{display:flex;flex-wrap:wrap;gap:8px;}
+.check-item{display:flex;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--line);border-radius:100px;padding:8px 14px 8px 10px;font-size:12.5px;font-weight:500;cursor:pointer;transition:border-color .15s ease,background .15s ease;}
+.check-item:hover{border-color:var(--navy);}
+.check-item input{accent-color:var(--accent);width:14px;height:14px;}
+.check-item.checked{background:var(--navy);border-color:var(--navy);color:#fff;}
+.reg-success{display:none;background:var(--navy);color:#fff;border-radius:15px;padding:24px 26px;margin-top:20px;}
+.reg-success .rs-head{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;margin-bottom:8px;}
+.reg-success .rs-head svg{width:18px;height:18px;color:#5FC79A;flex:0 0 auto;}
+.reg-success p{font-size:13.5px;color:rgba(255,255,255,.78);margin-bottom:16px;}
+.reg-success strong{color:#fff;}
+/* ================= FAQ ================= */
+#faq{padding:96px 0;background:var(--mist);}
+.faq-cols{max-width:780px;}
+.faq-item{border-top:1px solid var(--line);}
+.faq-item:last-child{border-bottom:1px solid var(--line);}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:21px 4px;display:flex;justify-content:space-between;align-items:center;gap:16px;cursor:pointer;font-family:'Inter',sans-serif;font-weight:700;font-size:15.5px;color:var(--ink);}
+.faq-q .plus{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:500;transition:transform .22s ease,background .22s ease;}
+.faq-item.open .faq-q .plus{transform:rotate(45deg);background:var(--accent);border-color:var(--accent);color:#fff;}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease;}
+.faq-item.open .faq-a{grid-template-rows:1fr;}
+.faq-a-in{overflow:hidden;}
+.faq-a-in p{font-size:14.5px;color:var(--slate);padding:0 4px 22px;max-width:640px;}
+/* ================= CTA BAND + FOOTER ================= */
+.cta-band{background:linear-gradient(150deg,#081C33,var(--navy-2));padding:76px 0;color:#fff;text-align:center;position:relative;overflow:hidden;}
+.cta-band::before{content:"";position:absolute;left:50%;top:-130px;transform:translateX(-50%);width:560px;height:280px;border-radius:50%;background:radial-gradient(ellipse,rgba(232,80,31,.28),transparent 70%);}
+.cta-band h2{color:#fff;font-size:clamp(24px,3.2vw,36px);margin-bottom:14px;position:relative;}
+.cta-band p{color:rgba(255,255,255,.68);font-size:15.5px;margin-bottom:30px;position:relative;}
+.cta-band .hero-actions{justify-content:center;position:relative;}
+footer{background:#081C33;color:rgba(255,255,255,.62);padding:60px 0 30px;}
+.foot-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:36px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.11);margin-bottom:24px;}
+@media (max-width:860px){ .foot-grid{grid-template-columns:1fr 1fr;} }
+@media (max-width:520px){ .foot-grid{grid-template-columns:1fr;} }
+.foot-brand-p{font-size:13.5px;max-width:270px;margin-top:14px;line-height:1.7;}
+.foot-col h4{font-family:'Inter',sans-serif;font-size:11.5px;color:#fff;letter-spacing:.09em;text-transform:uppercase;margin-bottom:16px;font-weight:700;}
+.foot-col a{display:block;font-size:13.5px;color:rgba(255,255,255,.62);margin-bottom:11px;}
+.foot-col a:hover{color:#fff;}
+.foot-col .fx{font-size:12.5px;color:rgba(255,255,255,.4);margin-bottom:9px;display:block;}
+.foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:rgba(255,255,255,.42);}
+footer .brand-badge{background:#fff;color:var(--navy);}
+footer .brand-word{color:#fff;}
+footer .brand-tag{color:rgba(255,255,255,.42);}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true">
+  <defs>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7z" fill="currentColor"/><circle cx="12" cy="9" r="2.6" fill="#E8501F"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.2" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="16.2" y1="16.2" x2="21" y2="21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><rect x="2" y="7.5" width="12.5" height="8.5" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14.5 11h3.8l3 3.2V16h-6.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.8" cy="18.4" r="1.7" fill="currentColor"/><circle cx="17.6" cy="18.4" r="1.7" fill="currentColor"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .9-5.1 4.9 1.3 7-6.2-3.4-6.2 3.4 1.3-7L2 9.4l7-.9z" fill="currentColor"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="currentColor"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 8.6 8 11 4.5-2.4 8-6 8-11V5l-8-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.6 11.6l2.4 2.4 4.4-4.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5.5" cy="18.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18.5" cy="5.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.6 16.6C11 13.5 13 10.5 16.4 7.4" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="1.5 3.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l1.5 4.5L8 9.5a13 13 0 006.5 6.5l2-2.5L21 15v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6.2L20 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4v13M7 4L3.5 7.5M7 4l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 20V7m0 13l3.5-3.5M17 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><line x1="9" y1="12" x2="16" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="9" y1="16" x2="14" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5.2l3.4 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 9a7 7 0 0112.2-3.5L20 9M20 15a7 7 0 01-12.2 3.5L4 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 4v5h-5M4 20v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-crane" viewBox="0 0 24 24"><path d="M3 20h18M6 20V8l9-5v17M15 8h5v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><line x1="4" y1="12" x2="20" y2="12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><line x1="4" y1="17" x2="20" y2="17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="12" cy="12" rx="4" ry="9" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="m-um" viewBox="0 0 60 38"><rect x="12" y="12" width="30" height="15" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M42 16h6l4 6v5h-10z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="21" cy="30" r="3.6" fill="currentColor"/><circle cx="45" cy="30" r="3.6" fill="currentColor"/></symbol>
+    <symbol id="m-c15" viewBox="0 0 60 38"><rect x="8" y="12" width="26" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M34 15h9l6 6v5H34z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="17" cy="30" r="3.6" fill="currentColor"/><circle cx="43" cy="30" r="3.6" fill="currentColor"/></symbol>
+    <symbol id="m-c35" viewBox="0 0 60 38"><rect x="5" y="9" width="30" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M35 13h10l7 8v5H35z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="14" cy="30" r="3.8" fill="currentColor"/><circle cx="45" cy="30" r="3.8" fill="currentColor"/></symbol>
+    <symbol id="m-rabon" viewBox="0 0 60 38"><rect x="3" y="8" width="34" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M37 12h11l7 9v5H37z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="12" cy="30" r="4" fill="currentColor"/><circle cx="47" cy="30" r="4" fill="currentColor"/></symbol>
+    <symbol id="m-torton" viewBox="0 0 60 38"><rect x="2" y="7" width="36" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M38 11h11l8 10v5H38z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="10" cy="30" r="4" fill="currentColor"/><circle cx="20" cy="30" r="4" fill="currentColor"/><circle cx="48" cy="30" r="4" fill="currentColor"/></symbol>
+    <symbol id="m-tracto" viewBox="0 0 60 38"><rect x="2" y="8" width="30" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M34 12h10l8 8v5H34z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="9" cy="29" r="3.6" fill="currentColor"/><circle cx="19" cy="29" r="3.6" fill="currentColor"/><circle cx="40" cy="29" r="3.6" fill="currentColor"/><circle cx="49" cy="29" r="3.6" fill="currentColor"/></symbol>
+    <symbol id="m-full" viewBox="0 0 60 38"><rect x="2" y="10" width="20" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="25" y="10" width="20" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M47 13h6l5 6v5H47z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="8" cy="28" r="3.2" fill="currentColor"/><circle cx="17" cy="28" r="3.2" fill="currentColor"/><circle cx="31" cy="28" r="3.2" fill="currentColor"/><circle cx="40" cy="28" r="3.2" fill="currentColor"/><circle cx="52" cy="28" r="3.2" fill="currentColor"/></symbol>
+    <symbol id="u-caja" viewBox="0 0 60 38"><rect x="2" y="6" width="42" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M44 14h8l6 7v5H44z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="14" cy="31" r="4" fill="currentColor"/><circle cx="50" cy="31" r="4" fill="currentColor"/></symbol>
+    <symbol id="u-reefer" viewBox="0 0 60 38"><rect x="2" y="6" width="42" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M44 14h8l6 7v5H44z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="14" cy="31" r="4" fill="currentColor"/><circle cx="50" cy="31" r="4" fill="currentColor"/><path d="M23 11v10M18 13l10 6M28 13l-10 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="u-plana" viewBox="0 0 60 38"><path d="M2 24h42v-4H2z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><rect x="10" y="9" width="18" height="11" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M44 16h8l6 6v2H44z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="14" cy="30" r="4" fill="currentColor"/><circle cx="50" cy="30" r="4" fill="currentColor"/></symbol>
+    <symbol id="u-tolva" viewBox="0 0 60 38"><path d="M4 8h38v8l-8 8h-22l-8-8z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M44 14h8l6 7v3H44z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="16" cy="30" r="4" fill="currentColor"/><circle cx="50" cy="30" r="4" fill="currentColor"/></symbol>
+    <symbol id="u-pipa" viewBox="0 0 60 38"><rect x="2" y="9" width="42" height="15" rx="7.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M44 15h8l6 6v3H44z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="14" cy="30" r="4" fill="currentColor"/><circle cx="50" cy="30" r="4" fill="currentColor"/></symbol>
+    <symbol id="u-lowboy" viewBox="0 0 60 38"><path d="M2 26h26l4-6h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><rect x="8" y="10" width="14" height="10" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M44 16h8l6 6v4H44z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="12" cy="31" r="4" fill="currentColor"/><circle cx="22" cy="31" r="4" fill="currentColor"/><circle cx="50" cy="31" r="4" fill="currentColor"/></symbol>
+    <symbol id="u-torton" viewBox="0 0 60 38"><rect x="14" y="8" width="30" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M44 12h7l5 6v6H44z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="24" cy="29" r="4" fill="currentColor"/><circle cx="50" cy="29" r="4" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<!-- ===================== NAV ===================== -->
+<div class="nav-outer" id="navbar">
+  <nav class="nav" aria-label="Principal">
+    <a href="#inicio" class="brand" aria-label="CargaSpot, inicio">
+      <span class="brand-badge"><svg><use href="#i-pin"/></svg></span>
+      <span><span class="brand-word">Carga<em>Spot</em></span><span class="brand-tag" style="display:block;">Red de transporte de carga</span></span>
+    </a>
+    <div class="nav-links" id="nav-links">
+      <a class="nav-link" data-spy="cobertura" href="#cobertura">Cobertura</a>
+      <div class="has-sub" id="nav-sub">
+        <button class="nav-link" id="nav-sub-btn" aria-expanded="false" aria-haspopup="true">El sector <svg class="car"><use href="#i-car"/></svg></button>
+        <div class="sub" role="menu">
+          <a role="menuitem" href="#sector">Cifras del sector<small>Tamaño, estructura y fuentes</small></a>
+          <a role="menuitem" href="#modalidades">Modalidades y equipo<small>Spot, dedicado y 7 tipos de unidad</small></a>
+          <a role="menuitem" href="#confianza">Verificación<small>Cómo se construye la calificación</small></a>
+        </div>
+      </div>
+      <a class="nav-link" data-spy="registro" href="#registro">Transportistas</a>
+      <a class="nav-link" data-spy="faq" href="#faq">FAQ</a>
+      <a class="btn btn-primary nav-cta" href="#buscador">Buscar ahora</a>
+    </div>
+    <button class="nav-burger" id="burger" aria-expanded="false" aria-controls="m-panel" aria-label="Abrir menú">
+      <svg style="width:20px;height:20px;"><use href="#i-menu"/></svg>
+    </button>
+  </nav>
+</div>
+<div class="m-panel" id="m-panel">
+  <div class="m-sheet">
+    <a href="#cobertura">Cobertura <small>32 estados · 6 corredores</small></a>
+    <a href="#sector">Cifras del sector</a>
+    <a href="#modalidades">Modalidades y equipo</a>
+    <a href="#confianza">Verificación</a>
+    <a href="#registro">Para transportistas</a>
+    <a href="#faq">Preguntas frecuentes</a>
+    <a class="btn btn-primary" href="#buscador">Buscar transportista →</a>
+  </div>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero" id="inicio">
+  <svg class="hero-scene" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <radialGradient id="sun" cx="78%" cy="18%" r="52%"><stop offset="0%" stop-color="#E8501F" stop-opacity=".22"/><stop offset="100%" stop-color="#E8501F" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1440" height="760" fill="url(#sun)"/>
+    <path d="M-40 200 C 260 150, 520 250, 800 175 S 1280 120, 1480 205" stroke="#fff" stroke-width="1.4" fill="none" stroke-dasharray="2 12" opacity=".16"/>
+    <path d="M-40 330 C 320 410, 620 290, 940 370 S 1340 400, 1480 330" stroke="#fff" stroke-width="1.4" fill="none" stroke-dasharray="2 12" opacity=".12"/>
+    <circle cx="330" cy="205" r="3.4" fill="#FFB496" opacity=".65"/>
+    <circle cx="860" cy="185" r="3.4" fill="#FFB496" opacity=".65"/>
+    <circle cx="1210" cy="140" r="3.4" fill="#FFB496" opacity=".65"/>
+  </svg>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <div class="hero-chip"><span class="ic"><svg><use href="#i-shield"/></svg></span>Cada transportista, verificado antes de publicarse</div>
+      <h1>El transportista correcto, <em>sin días de llamadas.</em></h1>
+      <p class="lead">CargaSpot conecta a embarcadores con empresas de autotransporte verificadas para carga spot, servicio dedicado y transporte especializado. Compara cobertura, equipo y calificación — y contacta directo.</p>
+      <div class="hero-actions">
+        <a href="#buscador" class="btn btn-primary">Buscar transportista →</a>
+        <a href="#registro" class="btn btn-ghost">Registrar mi empresa</a>
+      </div>
+      <div class="hero-proof">
+        <span><svg><use href="#i-check"/></svg>Sin costo para embarcadores</span>
+        <span><svg><use href="#i-check"/></svg>Sin comisión por contacto</span>
+        <span><svg><use href="#i-check"/></svg>Referencias comprobadas</span>
+      </div>
+    </div>
+    <div class="hero-vis">
+      <div class="hot-routes" id="hot-routes">
+        <div class="hr-title"><span class="dot"></span>Rutas más buscadas hoy</div>
+        <button type="button" class="hr-row" data-o="Ciudad de México" data-d="Jalisco"><span>CDMX → JALISCO</span><span class="hr-n">214 búsquedas</span></button>
+        <button type="button" class="hr-row" data-o="Nuevo León" data-d="Tamaulipas"><span>N. LEÓN → TAMPS</span><span class="hr-n">178 búsquedas</span></button>
+        <button type="button" class="hr-row" data-o="Querétaro" data-d="Ciudad de México"><span>QRO → CDMX</span><span class="hr-n">165 búsquedas</span></button>
+        <button type="button" class="hr-row" data-o="Jalisco" data-d="Jalisco"><span>JALISCO · LOCAL</span><span class="hr-n">121 búsquedas</span></button>
+      </div>
+      <svg class="truck-svg" viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="boxg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#D5E0EA"/></linearGradient>
+        </defs>
+        <ellipse cx="330" cy="300" rx="290" ry="14" fill="#04101D" opacity=".55"/>
+        <rect x="0" y="288" width="640" height="4" rx="2" fill="#FFFFFF" opacity=".1"/>
+        <g opacity=".5">
+          <rect x="6" y="289.5" width="42" height="2.5" rx="1.25" fill="#FFB496"/>
+          <rect x="86" y="289.5" width="42" height="2.5" rx="1.25" fill="#FFB496" opacity=".5"/>
+        </g>
+        <line x1="14" y1="140" x2="82" y2="140" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".16"/>
+        <line x1="34" y1="176" x2="82" y2="176" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".26"/>
+        <line x1="22" y1="212" x2="82" y2="212" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".16"/>
+        <rect x="94" y="96" width="322" height="156" rx="10" fill="url(#boxg)"/>
+        <rect x="94" y="222" width="322" height="14" fill="#E8501F"/>
+        <text x="255" y="172" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="29" fill="#0A2540">CargaSpot</text>
+        <text x="255" y="197" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="10" letter-spacing="3" fill="#51647B">RED DE TRANSPORTE DE CARGA</text>
+        <rect x="416" y="126" width="140" height="126" rx="13" fill="#0E3A63"/>
+        <rect x="438" y="143" width="94" height="56" rx="8" fill="#9DBFDD" opacity=".9"/>
+        <rect x="540" y="216" width="11" height="17" rx="3" fill="#FFB03A"/>
+        <rect x="416" y="236" width="140" height="16" rx="4" fill="#08213A"/>
+        <circle cx="165" cy="262" r="30" fill="#04101D"/><circle cx="165" cy="262" r="12" fill="#51647B"/>
+        <circle cx="330" cy="262" r="30" fill="#04101D"/><circle cx="330" cy="262" r="12" fill="#51647B"/>
+        <circle cx="488" cy="262" r="30" fill="#04101D"/><circle cx="488" cy="262" r="12" fill="#51647B"/>
+      </svg>
+    </div>
+  </div>
+  <div class="hero-stats-band">
+    <div class="wrap">
+      <div class="hero-stats">
+        <div class="stat"><b><span data-count="860" data-dur="1500">860</span></b><span>transportistas verificados y buscables en la red</span></div>
+        <div class="stat"><b><span data-count="32" data-dur="1400">32</span><i>estados</i></b><span>toda combinación origen–destino tiene opciones, incluso local</span></div>
+        <div class="stat"><b><span id="stat-avg" data-count="4.1" data-dec="1" data-dur="1400">4.1</span><i>★</i></b><span>calificación promedio, construida con referencias reales</span></div>
+        <div class="stat"><b><span data-count="26" data-dur="1400">26</span><i>min</i></b><span>respuesta promedio del transportista al primer contacto</span></div>
+      </div>
+      <p class="hero-source">Datos de la red CargaSpot al corte de hoy (demo académica). Las cifras del sector, con sus fuentes, están en la sección «El sector».</p>
+    </div>
+  </div>
+  <div class="marquee-band">
+    <p class="marquee-label">Referentes del autotransporte presentes en la red · perfiles ilustrativos</p>
+    <div class="marquee">
+      <div class="marquee-track" id="mk-track">
+        <span class="mk"><svg><use href="#i-truck"/></svg>CASTORES</span>
+        <span class="mk alt">TRES GUERRAS</span>
+        <span class="mk ital">Estafeta</span>
+        <span class="mk">PAQUETEXPRESS</span>
+        <span class="mk alt">TRANSPORTES PITIC</span>
+        <span class="mk"><svg><use href="#i-shield"/></svg>AUTOTANQUES NIETO</span>
+        <span class="mk ital">Tradelossa</span>
+        <span class="mk alt">GRUPO TRAYECTO</span>
+        <span class="mk">EGOBA</span>
+        <span class="mk ital">Transportes Marva</span>
+        <span class="mk alt">TRANSCOOLER</span>
+        <span class="mk"><svg><use href="#i-truck"/></svg>JULIÁN DE OBREGÓN</span>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- ===================== SECTOR ===================== -->
+<section id="sector" aria-labelledby="sector-h">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div class="eyebrow">El sector en cifras</div>
+      <h2 id="sector-h">Un sector enorme, atomizado — y difícil de navegar a mano.</h2>
+    </div>
+    <div class="sector-grid">
+      <div class="sector-copy" data-reveal>
+        <p>La relocalización de plantas y el consumo interno empujan la demanda de transporte como nunca: el autotransporte movió <strong>572 millones de toneladas en 2024</strong> — 58 de cada 100 toneladas que se mueven en México viajan por carretera.</p>
+        <p>Pero del otro lado hay un padrón de <strong>más de 219 mil permisionarios</strong>, donde 8 de cada 10 son microflotas de 1 a 5 unidades. Encontrar al indicado para una ruta específica sigue resolviéndose con llamadas, directorios y recomendaciones — un proveedor a la vez, sin forma de comparar.</p>
+        <p><strong>CargaSpot convierte esa búsqueda en una consulta de un minuto:</strong> filtras por ruta, carga y equipo, y comparas solo empresas verificadas, ordenadas por calificación.</p>
+        <div class="propbar-wrap" data-reveal>
+          <p class="propbar-title">Así de fragmentado es el padrón nacional de autotransporte de carga</p>
+          <div class="propbar" role="img" aria-label="8 de cada 10 permisionarios operan flotas de 1 a 5 unidades; el resto son flotas pequeñas, medianas y grandes.">
+            <div class="seg seg-a">80%</div>
+            <div class="seg seg-b"></div>
+          </div>
+          <ul class="leg">
+            <li><span class="sw" style="background:#0E3A63;"></span><span><b>Microflotas (1–5 unidades):</b> 8 de cada 10 permisionarios</span></li>
+            <li><span class="sw" style="background:#BAD0E5;"></span><span><b>Flotas pequeñas, medianas y grandes:</b> el 20% restante</span></li>
+          </ul>
+          <p class="propbar-note">Padrón: 219,464 permisionarios de carga al primer semestre de 2025 (DGAF–SICT).</p>
+        </div>
+      </div>
+      <div data-reveal style="--d:120ms;">
+        <div class="tiles">
+          <div class="tile"><b><span data-count="219464" data-sep="1" data-dur="1600">219,464</span></b><span>permisionarios de carga activos (1S 2025)</span></div>
+          <div class="tile"><b><span data-count="80" data-dur="1200">80</span><i>%</i></b><span>opera microflotas de 1 a 5 unidades</span></div>
+          <div class="tile"><b><span data-count="19.8" data-dec="1" data-dur="1200">19.8</span><i>años</i></b><span>edad promedio de la flota nacional</span></div>
+          <div class="tile warn"><b>~<span data-count="16000" data-sep="1" data-dur="1600">16,000</span></b><span>robos al transporte de carga reportados en 2025 — verificar con quién viajas importa</span></div>
+        </div>
+        <p class="sources-line">Fuentes: <a href="https://micrs.sct.gob.mx/transporte-y-medicina-preventiva/autotransporte-federal/estadistica" target="_blank" rel="noopener">SICT · Estadística Básica del Autotransporte Federal</a>, <a href="https://www.tyt.com.mx/nota/valor-del-autotransporte-de-carga-en-la-economia-crece-1-2-en-2024-a-su-menor-ritmo-en-4-anos" target="_blank" rel="noopener">INEGI vía Revista TyT (2024)</a>, <a href="https://mordorintelligence.com/es/industry-reports/mexico-road-freight-transport-market" target="_blank" rel="noopener">Mordor Intelligence (2026)</a> y <a href="https://thelogisticsworld.com/logistica-y-distribucion/el-crecimiento-del-autotransporte-carga-mexico/" target="_blank" rel="noopener">The Logistics World / DGAF (2025)</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CÓMO FUNCIONA ===================== -->
+<section id="como-funciona" aria-labelledby="cf-h">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div class="eyebrow">Proceso</div>
+      <h2 id="cf-h">Tres pasos entre tu embarque y una unidad lista para moverlo</h2>
+    </div>
+    <div class="pasos">
+      <div class="paso" data-reveal><div class="p-ic"><svg><use href="#i-route"/></svg></div><h3>Define ruta y carga</h3><p>Origen, destino y tipo de carga. Afina por tipo de unidad o modalidad solo si tu operación lo exige.</p></div>
+      <div class="paso" data-reveal style="--d:110ms;"><div class="p-ic"><svg><use href="#i-search"/></svg></div><h3>Compara solo compatibles</h3><p>Resultados ordenados por calificación, con cobertura, equipo, especialidades y modalidad a la vista.</p></div>
+      <div class="paso" data-reveal style="--d:220ms;"><div class="p-ic"><svg><use href="#i-phone"/></svg></div><h3>Contacta directo</h3><p>Teléfono y correo de cada transportista. Sin intermediarios, sin comisiones por contacto.</p></div>
+    </div>
+    <p class="pasos-note" data-reveal><svg><use href="#i-clock"/></svg>De la búsqueda al contacto en <b>menos de un minuto</b> — ese es el estándar de la plataforma.</p>
+  </div>
+</section>
+
+<!-- ===================== BUSCADOR ===================== -->
+<section id="buscador" aria-labelledby="bus-h">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div class="eyebrow">Buscador</div>
+      <h2 id="bus-h">¿A dónde va tu carga?</h2>
+      <p>Busca por estado: el viaje puede ser foráneo o local (mismo estado). Unidad motriz, remolque y modalidad son opcionales — y solo te mostramos opciones compatibles con tu tipo de carga.</p>
+    </div>
+    <div class="panel" data-reveal>
+      <div class="panel-head">
+        <b><svg><use href="#i-search"/></svg>Búsqueda de transportistas</b>
+        <span class="count" id="hdr-count">— resultados</span>
+      </div>
+      <form id="cs-form" novalidate>
+        <div class="s-form">
+          <div>
+            <div class="f-head"><label class="f-label" for="cs-origen">Estado de origen</label><span class="f-req hot">Requerido</span></div>
+            <select id="cs-origen" name="origen"></select>
+          </div>
+          <div>
+            <div class="f-head">
+              <label class="f-label" for="cs-destino">Estado de destino</label>
+              <button type="button" class="swap-btn" id="cs-swap" aria-label="Intercambiar origen y destino"><svg><use href="#i-swap"/></svg>Invertir ruta</button>
+            </div>
+            <select id="cs-destino" name="destino"></select>
+          </div>
+          <div>
+            <div class="f-head"><label class="f-label" for="cs-carga">Tipo de carga</label><span class="f-req hot">Requerido</span></div>
+            <select id="cs-carga" name="carga"></select>
+          </div>
+          <div>
+            <div class="f-head"><label class="f-label" for="cs-motriz">Unidad motriz</label><span class="f-req">Opcional</span></div>
+            <select id="cs-motriz" name="motriz"></select>
+          </div>
+          <div>
+            <div class="f-head"><label class="f-label" for="cs-unidad">Remolque / caja</label><span class="f-req">Opcional</span></div>
+            <select id="cs-unidad" name="unidad"></select>
+          </div>
+          <div>
+            <div class="f-head"><label class="f-label" for="cs-modalidad">Modalidad</label><span class="f-req">Opcional</span></div>
+            <select id="cs-modalidad" name="modalidad"></select>
+          </div>
+        </div>
+        <div class="s-actions">
+          <button class="search-btn" type="submit"><svg><use href="#i-search"/></svg>Buscar transportistas</button>
+          <p class="form-error" id="cs-error" role="alert" aria-live="assertive"></p>
+        </div>
+      </form>
+      <div class="route-meta" id="cs-meta"></div>
+      <div class="results-bar" id="cs-toolbar" hidden>
+        <span class="tb-count" id="tb-count"></span>
+        <label class="tb-sort-l" for="tb-sort">Ordenar por</label>
+        <select id="tb-sort">
+          <option value="calificacion">Mejor calificación</option>
+          <option value="referencias">Más referencias</option>
+          <option value="flota">Mayor flota</option>
+          <option value="nombre">Nombre A–Z</option>
+        </select>
+      </div>
+      <div class="results-wrap">
+        <div id="cs-resultados" aria-live="polite"></div>
+        <div id="cs-inicial" class="empty-state">
+          <p class="t">Sin búsqueda activa</p>
+          <p>Completa origen, destino y tipo de carga para ver transportistas disponibles.</p>
+        </div>
+      </div>
+    </div>
+    <p class="demo-note" data-reveal>Red de demostración: 860 empresas para el prototipo académico, más las que se registren en esta sesión. Los referentes reales aparecen como perfiles ilustrativos sin afiliación (contacto simulado; el sitio web sí es el oficial). Toda combinación de estados —incluso el viaje local— tiene transportistas disponibles.</p>
+  </div>
+</section>
+<!-- ===================== COBERTURA ===================== -->
+<section id="cobertura" aria-labelledby="cov-h">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div class="eyebrow" style="color:#FFB496;">Cobertura</div>
+      <h2 id="cov-h">Bases en 17 ciudades. Cobertura en los 32 estados.</h2>
+      <p>Los seis corredores que mueven al país, con patios y bases en sus ciudades estratégicas. Toca un corredor para verlo en el mapa, o una base para buscar desde su estado.</p>
+    </div>
+    <div class="cov-grid">
+      <div class="map-card" data-reveal>
+        <svg viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa esquemático de México con 17 bases estratégicas y seis corredores de carga.">
+          <path id="p-norte" class="corr-path" d="M470 332 C450 300 434 292 428 268 C418 226 396 210 402 186 C412 176 430 176 445 172 C445 148 438 136 430 118"/>
+          <path id="p-bajio" class="corr-path" d="M428 302 C412 288 400 288 392 292 C362 298 344 300 330 310"/>
+          <path id="p-valle" class="corr-path" d="M448 338 L470 332 L500 346"/>
+          <path id="p-sureste" class="corr-path" d="M700 300 C650 332 600 342 552 332 C534 328 516 340 500 346"/>
+          <path id="p-pacifico" class="corr-path" d="M296 352 C306 334 316 320 330 310 M374 382 C400 360 424 348 448 338"/>
+          <path id="p-pacnorte" class="corr-path" d="M48 52 C76 82 100 96 128 120 C160 152 190 180 222 208"/>
+          <g id="hubs">
+            <g><circle class="pulse-ring" cx="48" cy="52" r="6"/><circle class="hub-dot" cx="48" cy="52" r="3.4"/><text class="hub-label" x="58" y="50">Tijuana</text></g>
+            <g><circle class="hub-dot" cx="128" cy="120" r="3.4"/><text class="hub-label" x="138" y="118">Hermosillo</text></g>
+            <g><circle class="hub-dot" cx="222" cy="208" r="3.4"/><text class="hub-label" x="232" y="206">Culiacán</text></g>
+            <g><circle class="pulse-ring" cx="430" cy="118" r="6"/><circle class="hub-dot" cx="430" cy="118" r="3.4"/><text class="hub-label" x="440" y="114">Nuevo Laredo</text></g>
+            <g><circle class="pulse-ring" cx="445" cy="172" r="6"/><circle class="hub-dot" cx="445" cy="172" r="3.4"/><text class="hub-label" x="456" y="172">Monterrey</text></g>
+            <g><circle class="hub-dot" cx="402" cy="186" r="3.4"/><text class="hub-label" x="336" y="192">Saltillo</text></g>
+            <g><circle class="hub-dot" cx="428" cy="268" r="3.4"/><text class="hub-label" x="440" y="266">San Luis Potosí</text></g>
+            <g><circle class="hub-dot" cx="392" cy="292" r="3.4"/><text class="hub-label" x="378" y="281">León</text></g>
+            <g><circle class="pulse-ring" cx="330" cy="310" r="6"/><circle class="hub-dot" cx="330" cy="310" r="3.4"/><text class="hub-label" x="240" y="314">Guadalajara</text></g>
+            <g><circle class="hub-dot" cx="428" cy="302" r="3.4"/><text class="hub-label" x="440" y="302">Querétaro</text></g>
+            <g><circle class="hub-dot" cx="296" cy="352" r="3.4"/><text class="hub-label" x="210" y="358">Manzanillo</text></g>
+            <g><circle class="hub-dot" cx="374" cy="382" r="3.4"/><text class="hub-label" x="278" y="398">Lázaro Cárdenas</text></g>
+            <g><circle class="hub-dot" cx="448" cy="338" r="3.4"/><text class="hub-label" x="398" y="352">Toluca</text></g>
+            <g><circle class="pulse-ring" cx="470" cy="332" r="6"/><circle class="hub-dot" cx="470" cy="332" r="3.4"/><text class="hub-label" x="478" y="326">CDMX</text></g>
+            <g><circle class="hub-dot" cx="500" cy="346" r="3.4"/><text class="hub-label" x="508" y="356">Puebla</text></g>
+            <g><circle class="hub-dot" cx="552" cy="332" r="3.4"/><text class="hub-label" x="560" y="326">Veracruz</text></g>
+            <g><circle class="pulse-ring" cx="700" cy="300" r="6"/><circle class="hub-dot" cx="700" cy="300" r="3.4"/><text class="hub-label" x="668" y="288">Mérida</text></g>
+          </g>
+        </svg>
+        <div class="map-foot"><span>17 bases estratégicas</span><span>6 corredores</span><span>Esquema ilustrativo</span></div>
+      </div>
+      <div data-reveal style="--d:120ms;">
+        <div class="corr-list" id="corr-list">
+          <button class="corr-card" data-path="p-norte" type="button">
+            <span class="c-top"><b>Frontera Norte</b><span class="c-cities">NLD · MTY · SAL · SLP · CDMX</span></span>
+            <p>El corredor de comercio exterior más transitado del país, rumbo a la aduana de Nuevo Laredo.</p>
+          </button>
+          <button class="corr-card" data-path="p-bajio" type="button">
+            <span class="c-top"><b>Bajío industrial</b><span class="c-cities">QRO · LEÓN · GDL</span></span>
+            <p>El clúster automotriz y de electrodomésticos del centro-occidente.</p>
+          </button>
+          <button class="corr-card" data-path="p-valle" type="button">
+            <span class="c-top"><b>Valle de México</b><span class="c-cities">CDMX · TOL · PUE</span></span>
+            <p>El mayor mercado de consumo y distribución urbana del país.</p>
+          </button>
+          <button class="corr-card" data-path="p-pacifico" type="button">
+            <span class="c-top"><b>Puertos del Pacífico</b><span class="c-cities">MZO · LZC → Bajío</span></span>
+            <p>Contenedores de Asia rumbo al Bajío y al centro del país.</p>
+          </button>
+          <button class="corr-card" data-path="p-sureste" type="button">
+            <span class="c-top"><b>Golfo – Sureste</b><span class="c-cities">MER · VER · PUE</span></span>
+            <p>Agroindustria, perecederos y la conexión peninsular.</p>
+          </button>
+          <button class="corr-card" data-path="p-pacnorte" type="button">
+            <span class="c-top"><b>Pacífico Norte</b><span class="c-cities">TIJ · HMO · CUL</span></span>
+            <p>Frontera oeste y agricultura de exportación de Sinaloa y Sonora.</p>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="city-chips" id="city-chips" data-reveal></div>
+    <p class="cov-hint">Toca una base para iniciar una búsqueda desde su estado.</p>
+  </div>
+</section>
+
+<!-- ===================== MODALIDADES Y EQUIPO ===================== -->
+<section id="modalidades" aria-labelledby="mod-h">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div class="eyebrow">Modalidades y equipo</div>
+      <h2 id="mod-h">Habla el idioma del autotransporte.</h2>
+      <p>Tres formas de contratar, siete unidades motrices —de la última milla al full— y siete remolques. Saber cuál pedir ahorra cotizaciones fallidas; en CargaSpot se filtra con un clic y solo ves equipo compatible con tu carga.</p>
+    </div>
+    <div class="mods">
+      <div class="mod-card" data-reveal>
+        <div class="m-ic"><svg><use href="#i-bolt"/></svg></div>
+        <span class="m-tag">Para hoy</span>
+        <h3>Spot</h3>
+        <p>Un viaje puntual a tarifa de mercado. Ideal para picos de demanda, urgencias y rutas fuera de tu red habitual. Es la operación que más depende de encontrar rápido al transportista correcto.</p>
+      </div>
+      <div class="mod-card" data-reveal style="--d:110ms;">
+        <div class="m-ic"><svg><use href="#i-repeat"/></svg></div>
+        <span class="m-tag">Para siempre</span>
+        <h3>Dedicado</h3>
+        <p>Unidades asignadas a tu operación con tarifa estable y niveles de servicio acordados. La relación de largo plazo que muchas empresas buscan después de un buen viaje spot.</p>
+      </div>
+      <div class="mod-card" data-reveal style="--d:220ms;">
+        <div class="m-ic"><svg><use href="#i-crane"/></svg></div>
+        <span class="m-tag">Para lo difícil</span>
+        <h3>Especializado</h3>
+        <p>Carga que exige permisos, equipo y protocolos específicos: materiales peligrosos, cadena de frío, sobredimensionada. Aquí la experiencia comprobable pesa más que el precio.</p>
+      </div>
+    </div>
+    <p class="units-head" data-reveal>Unidades motrices — capacidades útiles aproximadas (NOM-012)</p>
+    <div class="units" data-reveal>
+      <div class="unit"><svg viewBox="0 0 60 38"><use href="#m-um"/></svg><b>Última milla / utilitario</b><span>Hasta ~1 t · reparto urbano y entregas el mismo día.</span></div>
+      <div class="unit"><svg viewBox="0 0 60 38"><use href="#m-c15"/></svg><b>Camioneta 1.5 t</b><span>Paquetería y comercio; ágil en zonas restringidas.</span></div>
+      <div class="unit"><svg viewBox="0 0 60 38"><use href="#m-c35"/></svg><b>Camioneta 3.5 t</b><span>El caballo de batalla urbano de la carga ligera.</span></div>
+      <div class="unit"><svg viewBox="0 0 60 38"><use href="#m-rabon"/></svg><b>Rabón (C2)</b><span>2 ejes · 5–7 t útiles · reparto regional y comercio.</span></div>
+      <div class="unit"><svg viewBox="0 0 60 38"><use href="#m-torton"/></svg><b>Torton (C3)</b><span>3 ejes · 12–14 t útiles · distribución troncal media.</span></div>
+      <div class="unit"><svg viewBox="0 0 60 38"><use href="#m-tracto"/></svg><b>Tractocamión (T3-S2)</b><span>25–28 t útiles con semirremolque · el estándar carretero.</span></div>
+      <div class="unit"><svg viewBox="0 0 60 38"><use href="#m-full"/></svg><b>Full (T3-S2-R4)</b><span>Doble remolque · 48–55 t útiles · solo autopistas autorizadas.</span></div>
+      <div class="unit" style="background:var(--mist);display:flex;flex-direction:column;justify-content:center;"><b>¿No sabes cuál pedir?</b><span>Elige tu tipo de carga y deja la unidad en «Cualquiera»: <a href="#buscador" style="color:var(--accent);font-weight:600;">ir al buscador →</a></span></div>
+    </div>
+    <p class="units-head" data-reveal style="margin-top:40px;">Remolques y cajas — para tractocamión</p>
+    <div class="units" data-reveal>
+      <div class="unit"><svg viewBox="0 0 60 38"><use href="#u-caja"/></svg><b>Caja seca 53'</b><span>Tarimas y carga general protegida del clima.</span></div>
+      <div class="unit"><svg viewBox="0 0 60 38"><use href="#u-reefer"/></svg><b>Refrigerado (reefer)</b><span>Cadena de frío para perecederos y farma.</span></div>
+      <div class="unit"><svg viewBox="0 0 60 38"><use href="#u-plana"/></svg><b>Plataforma</b><span>Acero, madera y maquinaria que carga por grúa.</span></div>
+      <div class="unit"><svg viewBox="0 0 60 38"><use href="#u-tolva"/></svg><b>Tolva</b><span>Granel agrícola y minero con descarga por gravedad.</span></div>
+      <div class="unit"><svg viewBox="0 0 60 38"><use href="#u-pipa"/></svg><b>Pipa</b><span>Líquidos y químicos; requiere permisos específicos.</span></div>
+      <div class="unit"><svg viewBox="0 0 60 38"><use href="#u-lowboy"/></svg><b>Low boy</b><span>Sobredimensionada y maquinaria pesada de plataforma baja.</span></div>
+      <div class="unit"><svg viewBox="0 0 60 38"><use href="#u-torton"/></svg><b>Caja de torton / van</b><span>Caja integrada para distribución regional y urbana.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONFIANZA ===================== -->
+<section id="confianza" aria-labelledby="conf-h">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div class="eyebrow">Verificación</div>
+      <h2 id="conf-h">Referencias comprobables, no reseñas anónimas.</h2>
+      <p>Papeles en regla, seguridad y cumplimiento: lo que un embarcador audita antes de confiar su carga es exactamente lo que revisamos antes de publicar a nadie. Los servicios que cada empresa presume en su ficha —GPS, seguro, certificaciones— se cotejan contra sus referencias.</p>
+    </div>
+    <div class="conf-grid">
+      <div class="vsteps" data-reveal>
+        <div class="vstep"><div class="vs-n">1</div><div><h3>Documentación en regla</h3><p>Permiso SCT de autotransporte federal vigente, constancia fiscal y póliza de seguro de carga al día.</p></div></div>
+        <div class="vstep"><div class="vs-n">2</div><div><h3>Referencias de clientes reales</h3><p>Cartas de recomendación de embarcadores, contactadas y confirmadas una por una antes de contar.</p></div></div>
+        <div class="vstep"><div class="vs-n">3</div><div><h3>Calificación publicada</h3><p>El promedio aparece en su ficha y ordena los resultados. Sin reseñas anónimas que se puedan inflar — ni sabotear.</p></div></div>
+      </div>
+      <div class="conf-call" data-reveal style="--d:120ms;">
+        <b class="big">~<span data-count="16000" data-sep="1" data-dur="1600">16,000</span></b>
+        <span class="cc-lbl">robos al transporte de carga en México durante 2025</span>
+        <p>Dos de cada tres, con violencia. En un mercado así, saber exactamente con quién viaja tu mercancía no es un lujo: <strong>es el producto.</strong> Por eso la verificación es previa a la publicación, no opcional.</p>
+        <div class="conf-badges">
+          <span class="conf-badge"><svg><use href="#i-check"/></svg>Permiso SCT verificado</span>
+          <span class="conf-badge"><svg><use href="#i-check"/></svg>Referencias comprobadas</span>
+          <span class="conf-badge"><svg><use href="#i-check"/></svg>Carta Porte declarada</span>
+        </div>
+        <p class="conf-src">Fuente: reportes de prensa con datos del SESNSP y asociaciones del sector (2025).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== REGISTRO ===================== -->
+<section id="registro" aria-labelledby="reg-h">
+  <div class="wrap">
+    <div class="reg-grid">
+      <div class="reg-pitch" data-reveal>
+        <div class="eyebrow">Para empresas transportistas</div>
+        <h2 id="reg-h" style="font-size:clamp(24px,3vw,32px);">Regístrate y aparece donde ya te están buscando.</h2>
+        <p>219 mil permisionarios compiten por los mismos embarques. Una ficha verificada te separa del directorio anónimo — sin costo por publicarla ni por cada contacto.</p>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>Apareces en cada búsqueda de las rutas que ya cubres.</li>
+          <li><svg><use href="#i-check"/></svg>Tu ficha muestra lo que te hace elegible: GPS, seguro, certificaciones, flota y años operando.</li>
+          <li><svg><use href="#i-check"/></svg>El embarcador te llama o te escribe directo. Sin intermediarios ni subasta de tarifas.</li>
+        </ul>
+        <p class="reg-mini"><svg><use href="#i-check"/></svg>Tu ficha entra al buscador de inmediato, marcada como «Nueva» hasta recibir calificación.</p>
+      </div>
+      <form class="reg-card" id="reg-form" data-reveal novalidate style="--d:120ms;">
+        <p class="reg-sec">1 · Datos de la empresa</p>
+        <div class="reg-two">
+          <div class="reg-field">
+            <div class="f-head"><label class="f-label" for="reg-nombre">Razón social o nombre comercial</label><span class="f-req hot">Requerido</span></div>
+            <input type="text" id="reg-nombre" autocomplete="organization" placeholder="Ej. Transportes del Pacífico">
+          </div>
+          <div class="reg-field">
+            <div class="f-head"><label class="f-label" for="reg-rfc">RFC</label><span class="f-req hot">Requerido</span></div>
+            <input type="text" id="reg-rfc" maxlength="13" style="text-transform:uppercase;" placeholder="Ej. TPA950211AB1">
+          </div>
+        </div>
+        <div class="reg-two">
+          <div class="reg-field">
+            <div class="f-head"><label class="f-label" for="reg-anio">Año de fundación</label><span class="f-req hot">Requerido</span></div>
+            <input type="text" id="reg-anio" inputmode="numeric" maxlength="4" placeholder="Ej. 2008">
+          </div>
+          <div class="reg-field">
+            <div class="f-head"><label class="f-label" for="reg-flota">Flota total (unidades)</label><span class="f-req hot">Requerido</span></div>
+            <input type="text" id="reg-flota" inputmode="numeric" maxlength="4" placeholder="Ej. 12">
+          </div>
+        </div>
+        <div class="reg-two">
+          <div class="reg-field">
+            <div class="f-head"><label class="f-label" for="reg-base">Base principal de operación</label><span class="f-req hot">Requerido</span></div>
+            <select id="reg-base"></select>
+            <p class="reg-hint">Si tienes varias bases, indica la principal.</p>
+          </div>
+          <div class="reg-field">
+            <div class="f-head"><label class="f-label" for="reg-desc">Descripción corta</label><span class="f-req">Opcional</span></div>
+            <input type="text" id="reg-desc" placeholder="Ej. Salidas diarias QRO–CDMX">
+          </div>
+        </div>
+        <p class="reg-sec">2 · Operación</p>
+        <div class="reg-field">
+          <div class="f-head"><span class="f-label" id="lbl-cob">Estados de cobertura</span><span class="f-req hot">Mínimo 1</span></div>
+          <div class="check-group" id="reg-cobertura" role="group" aria-labelledby="lbl-cob"></div>
+          <p class="reg-hint">El estado de tu base principal se incluye automáticamente. Si solo operas dentro de él, con eso basta: apareces en viajes locales.</p>
+        </div>
+        <div class="reg-field">
+          <div class="f-head"><span class="f-label" id="lbl-carga">Tipos de carga</span><span class="f-req hot">Mínimo 1</span></div>
+          <div class="check-group" id="reg-carga" role="group" aria-labelledby="lbl-carga"></div>
+        </div>
+        <div class="reg-field">
+          <div class="f-head"><span class="f-label" id="lbl-motriz">Unidades motrices</span><span class="f-req hot">Mínimo 1</span></div>
+          <div class="check-group" id="reg-motriz" role="group" aria-labelledby="lbl-motriz"></div>
+        </div>
+        <div class="reg-field">
+          <div class="f-head"><span class="f-label" id="lbl-unidad">Remolques y cajas</span><span class="f-req">Opcional</span></div>
+          <div class="check-group" id="reg-unidad" role="group" aria-labelledby="lbl-unidad"></div>
+        </div>
+        <div class="reg-field">
+          <div class="f-head"><span class="f-label" id="lbl-mod">Modalidad de servicio</span><span class="f-req hot">Mínimo 1</span></div>
+          <div class="check-group" id="reg-modalidad" role="group" aria-labelledby="lbl-mod"></div>
+        </div>
+        <div class="reg-field">
+          <div class="f-head"><span class="f-label" id="lbl-serv">Servicios y certificaciones</span><span class="f-req">Lo que más pesa al ser elegido</span></div>
+          <div class="check-group" id="reg-servicios" role="group" aria-labelledby="lbl-serv"></div>
+          <p class="reg-hint">Solo marca lo que puedas comprobar: se muestra en tu ficha y se audita con tus referencias.</p>
+        </div>
+        <p class="reg-sec">3 · Contacto</p>
+        <div class="reg-two">
+          <div class="reg-field">
+            <div class="f-head"><label class="f-label" for="reg-contacto">Nombre de contacto</label><span class="f-req hot">Requerido</span></div>
+            <input type="text" id="reg-contacto" autocomplete="name" placeholder="Ej. Ing. Laura Medina">
+          </div>
+          <div class="reg-field">
+            <div class="f-head"><label class="f-label" for="reg-tel">Teléfono (10 dígitos)</label><span class="f-req hot">Requerido</span></div>
+            <input type="tel" id="reg-tel" autocomplete="tel" inputmode="numeric" placeholder="Ej. 55 5555 0100">
+          </div>
+        </div>
+        <div class="reg-field">
+          <div class="f-head"><label class="f-label" for="reg-mail">Correo de contacto</label><span class="f-req hot">Requerido</span></div>
+          <input type="email" id="reg-mail" autocomplete="email" placeholder="Ej. contacto@empresa.mx">
+        </div>
+        <button class="search-btn" type="submit"><svg><use href="#i-truck"/></svg>Enviar solicitud y publicar ficha</button>
+        <p class="form-error" id="reg-error" role="alert" aria-live="assertive"></p>
+        <div class="reg-success" id="reg-success">
+          <div class="rs-head"><svg><use href="#i-check"/></svg>Ficha publicada</div>
+          <p><strong id="reg-success-name"></strong> ya aparece en el buscador como <strong>«Nueva»</strong>. Los servicios que marcaste se muestran en tu ficha; la calificación llega con tus primeras referencias verificadas. En esta demo, el registro vive solo durante la sesión.</p>
+          <button type="button" class="btn btn-primary" id="reg-view" style="padding:11px 20px;font-size:13.5px;">Ver mi ficha en el buscador →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div class="eyebrow">Aclaraciones</div>
+      <h2 id="faq-h">Preguntas frecuentes</h2>
+    </div>
+    <div class="faq-cols" data-reveal>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">¿Cuánto cuesta usar CargaSpot?<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><div class="faq-a-in"><p>Nada. Buscar transportistas, ver fichas completas y contactar es gratuito para embarcadores, y publicar la ficha de tu empresa tampoco tiene costo. No cobramos comisión por contacto ni por viaje concretado.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">¿Puedo cotizar o contratar dentro de la plataforma?<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><div class="faq-a-in"><p>Todavía no. Esta primera versión conecta: la cotización, la tarifa y la contratación se acuerdan directamente con el transportista. Cotización en línea, pagos y rastreo están fuera del alcance actual, por diseño.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">¿Cómo se construye la calificación de una empresa?<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><div class="faq-a-in"><p>Con cartas de recomendación de clientes reales, verificadas una por una. No existen reseñas abiertas de usuarios dentro de la plataforma: una calificación que se puede inflar con cuentas falsas no protege a nadie.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">¿Qué se revisa antes de publicar una empresa?<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><div class="faq-a-in"><p>Tres cosas: permiso SCT de autotransporte federal vigente, datos fiscales y de contacto reales, y al menos una referencia comprobable de cliente. Mientras no hay calificación, la ficha aparece marcada como «Nueva».</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">¿Y la Carta Porte?<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><div class="faq-a-in"><p>Todo traslado de mercancías en territorio nacional requiere CFDI con complemento Carta Porte. Emitirla es responsabilidad del transportista; te recomendamos confirmarlo al cotizar. En la ficha se indica si la empresa declara ese cumplimiento.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">¿Hay rastreo GPS o disponibilidad en tiempo real?<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><div class="faq-a-in"><p>No en esta versión. CargaSpot resuelve el primer eslabón — encontrar y comparar transportistas confiables —; el monitoreo del viaje se acuerda con cada empresa, y muchas lo ofrecen como parte de su servicio.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA ===================== -->
+<section class="cta-band" aria-label="Llamado a la acción">
+  <div class="wrap" data-reveal>
+    <h2>Tu próxima carga sale con el transportista correcto.</h2>
+    <p>Busca por ruta y tipo de carga, compara solo verificados y contacta directo — hoy mismo.</p>
+    <div class="hero-actions">
+      <a href="#buscador" class="btn btn-primary">Buscar transportista →</a>
+      <a href="#registro" class="btn btn-ghost">Soy transportista</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer id="contacto">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand">
+          <span class="brand-badge"><svg><use href="#i-pin"/></svg></span>
+          <span><span class="brand-word">Carga<em>Spot</em></span><span class="brand-tag" style="display:block;">Red de transporte de carga</span></span>
+        </div>
+        <p class="foot-brand-p">Plataforma para encontrar y comparar empresas de autotransporte de carga verificadas en México: spot, dedicado y especializado.</p>
+        <p class="foot-brand-p" style="margin-top:8px;"><a href="mailto:contacto@cargaspot.mx" style="color:rgba(255,255,255,.8);">contacto@cargaspot.mx</a></p>
+      </div>
+      <div class="foot-col">
+        <h4>Plataforma</h4>
+        <a href="#buscador">Buscador</a>
+        <a href="#cobertura">Cobertura</a>
+        <a href="#modalidades">Modalidades y equipo</a>
+        <a href="#confianza">Verificación</a>
+        <a href="#registro">Para transportistas</a>
+      </div>
+      <div class="foot-col">
+        <h4>El proyecto</h4>
+        <span class="fx">01 · Planeación y análisis ✓</span>
+        <span class="fx">02 · Base de datos ✓</span>
+        <span class="fx">03 · Interfaz ✓</span>
+        <span class="fx">04 · Lógica de búsqueda ✓</span>
+        <span class="fx">05 · Pruebas ✓</span>
+        <span class="fx">06 · Publicación — en curso</span>
+      </div>
+      <div class="foot-col">
+        <h4>Fuentes del sector</h4>
+        <a href="https://micrs.sct.gob.mx/transporte-y-medicina-preventiva/autotransporte-federal/estadistica" target="_blank" rel="noopener">SICT · Estadística DGAF</a>
+        <a href="https://www.inegi.org.mx" target="_blank" rel="noopener">INEGI</a>
+        <a href="https://canacar.com.mx" target="_blank" rel="noopener">CANACAR</a>
+        <a href="https://mordorintelligence.com/es/industry-reports/mexico-road-freight-transport-market" target="_blank" rel="noopener">Mordor Intelligence</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 CargaSpot · Proyecto académico, versión funcional 2.2</span>
+      <span>Datos de demostración; las marcas referentes son perfiles ilustrativos sin afiliación</span>
+      <span>Hecho en México</span>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  'use strict';
+  document.documentElement.classList.add('js');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Datos ---------- */
+  var ciudades = ["Ciudad de México","Guadalajara","Monterrey","Querétaro","Puebla","León","Tijuana","Mérida","Veracruz","Toluca","San Luis Potosí","Saltillo","Nuevo Laredo","Manzanillo","Lázaro Cárdenas","Culiacán","Hermosillo"];
+  var cargas = ["Carga seca general","Carga refrigerada","Carga peligrosa","Granel","Sobredimensionada / maquinaria","Paquetería","Contenedores"];
+  var unidades = ["Caja seca 53'","Refrigerado (reefer)","Plataforma","Tolva","Pipa","Low boy","Torton / van"];
+  var modalidades = ["Spot","Dedicado","Especializado"];
+
+  /* Geografía: 6 zonas → 32 estados. Se busca por estado (una carga puede ir
+     "a tal parte de Jalisco", no solo a su capital) y el viaje puede ser local. */
+  var ZONAS = [
+    {n:"Noroeste", e:["Baja California","Baja California Sur","Sonora","Sinaloa","Chihuahua","Durango"]},
+    {n:"Noreste", e:["Coahuila","Nuevo León","Tamaulipas","Zacatecas"]},
+    {n:"Occidente y Bajío", e:["Nayarit","Jalisco","Colima","Michoacán","Aguascalientes","Guanajuato","Querétaro","San Luis Potosí"]},
+    {n:"Centro", e:["Ciudad de México","Estado de México","Hidalgo","Morelos","Tlaxcala","Puebla","Guerrero"]},
+    {n:"Golfo", e:["Veracruz","Tabasco"]},
+    {n:"Sureste", e:["Oaxaca","Chiapas","Campeche","Yucatán","Quintana Roo"]}
+  ];
+  var ESTADOS = ZONAS.reduce(function(a,z){ return a.concat(z.e); }, []);
+  var ZONA_DE = {}; ZONAS.forEach(function(z){ z.e.forEach(function(s){ ZONA_DE[s] = z.n; }); });
+  var CITY_ESTADO = {"Ciudad de México":"Ciudad de México","Guadalajara":"Jalisco","Monterrey":"Nuevo León","Querétaro":"Querétaro","Puebla":"Puebla","León":"Guanajuato","Tijuana":"Baja California","Mérida":"Yucatán","Veracruz":"Veracruz","Toluca":"Estado de México","San Luis Potosí":"San Luis Potosí","Saltillo":"Coahuila","Nuevo Laredo":"Tamaulipas","Manzanillo":"Colima","Lázaro Cárdenas":"Michoacán","Culiacán":"Sinaloa","Hermosillo":"Sonora"};
+
+  /* Unidades motrices (clasificación práctica del sector + NOM-012):
+     de la última milla al full. Cada carga admite ciertas motrices. */
+  var MOTRICES = ["Última milla / utilitario","Camioneta 1.5 t","Camioneta 3.5 t","Rabón (C2)","Torton (C3)","Tractocamión (T3-S2)","Full (T3-S2-R4)"];
+  var MOTRIZ_POR_CARGA = {
+    "Carga seca general": MOTRICES.slice(),
+    "Paquetería": ["Última milla / utilitario","Camioneta 1.5 t","Camioneta 3.5 t","Rabón (C2)","Torton (C3)"],
+    "Carga refrigerada": ["Camioneta 3.5 t","Rabón (C2)","Torton (C3)","Tractocamión (T3-S2)"],
+    "Carga peligrosa": ["Rabón (C2)","Torton (C3)","Tractocamión (T3-S2)"],
+    "Granel": ["Torton (C3)","Tractocamión (T3-S2)","Full (T3-S2-R4)"],
+    "Sobredimensionada / maquinaria": ["Tractocamión (T3-S2)"],
+    "Contenedores": ["Tractocamión (T3-S2)","Full (T3-S2-R4)"]
+  };
+  function motricesDe(cgs){
+    var u = [];
+    cgs.forEach(function(c){ (MOTRIZ_POR_CARGA[c]||[]).forEach(function(m){ if(u.indexOf(m)===-1){ u.push(m); } }); });
+    return MOTRICES.filter(function(m){ return u.indexOf(m) !== -1; });
+  }
+  var curadas = [
+    {n:"Transportes del Bajío",cob:["Querétaro","León","Ciudad de México","Toluca"],r:4.6,carga:["Carga seca general","Paquetería"],unidad:["Caja seca 53'","Torton / van"],mod:["Spot","Dedicado"],tel:"442 555 0110",mail:"contacto@tbajio.mx",esp:"Rutas frecuentes en el corredor industrial del centro."},
+    {n:"Fletes Águila",cob:["Monterrey","Saltillo","Nuevo Laredo","Ciudad de México"],r:4.8,carga:["Carga seca general","Sobredimensionada / maquinaria"],unidad:["Plataforma","Low boy"],mod:["Especializado","Dedicado"],tel:"81 5550 1220",mail:"operaciones@fletesaguila.mx",esp:"Especialistas en carga industrial hacia la frontera norte."},
+    {n:"Grupo Logístico Fronterizo",cob:["Tijuana","Hermosillo","Culiacán"],r:4.2,carga:["Carga seca general","Carga refrigerada"],unidad:["Caja seca 53'","Refrigerado (reefer)"],mod:["Spot","Dedicado"],tel:"664 555 0134",mail:"ventas@logfronterizo.mx",esp:"Cobertura confiable en el corredor del Pacífico norte."},
+    {n:"Carga Pesada del Norte",cob:["Monterrey","Saltillo","San Luis Potosí"],r:3.9,carga:["Sobredimensionada / maquinaria","Granel"],unidad:["Low boy","Tolva"],mod:["Especializado"],tel:"844 555 0145",mail:"info@cpnorte.mx",esp:"Transporte de maquinaria pesada y materiales a granel."},
+    {n:"Transportes Peninsular",cob:["Mérida","Veracruz","Ciudad de México"],r:4.4,carga:["Carga seca general","Carga refrigerada"],unidad:["Refrigerado (reefer)","Caja seca 53'"],mod:["Spot","Dedicado"],tel:"999 555 0156",mail:"contacto@peninsular.mx",esp:"Fuerte presencia en la ruta sureste–centro."},
+    {n:"Autotransportes Sierra Madre",cob:["Guadalajara","León","San Luis Potosí"],r:4.1,carga:["Carga seca general","Paquetería"],unidad:["Torton / van","Caja seca 53'"],mod:["Spot"],tel:"33 5550 1670",mail:"info@sierramadre.mx",esp:"Distribución regional con flota mixta."},
+    {n:"Logística Golfo-Pacífico",cob:["Veracruz","Manzanillo","Lázaro Cárdenas","Guadalajara"],r:4.7,carga:["Contenedores","Granel"],unidad:["Caja seca 53'","Tolva"],mod:["Dedicado","Especializado"],tel:"229 555 0178",mail:"comercial@golfopacifico.mx",esp:"Movimientos entre puertos y zonas industriales del centro."},
+    {n:"Fletes y Mudanzas del Centro",cob:["Ciudad de México","Toluca","Puebla"],r:3.6,carga:["Carga seca general","Paquetería"],unidad:["Torton / van"],mod:["Spot"],tel:"55 5550 1890",mail:"servicio@fletescentro.mx",esp:"Servicio ágil de corta distancia en el Valle de México."},
+    {n:"Transportes Refrigerados Maya",cob:["Mérida","Veracruz"],r:4.9,carga:["Carga refrigerada"],unidad:["Refrigerado (reefer)"],mod:["Especializado","Dedicado"],tel:"999 555 0191",mail:"frio@refrigeradosmaya.mx",esp:"Cadena de frío certificada para perecederos."},
+    {n:"Grupo TIR Norte",cob:["Nuevo Laredo","Monterrey","San Luis Potosí","Ciudad de México"],r:4.3,carga:["Carga seca general","Carga peligrosa"],unidad:["Caja seca 53'","Pipa"],mod:["Especializado"],tel:"867 555 0202",mail:"contacto@tirnorte.mx",esp:"Cruces fronterizos y manejo de materiales controlados."},
+    {n:"Carga Segura de México",cob:["Ciudad de México","Puebla","Veracruz"],r:4.0,carga:["Carga peligrosa","Granel"],unidad:["Pipa","Tolva"],mod:["Especializado"],tel:"55 5550 2130",mail:"seguridad@cargasegura.mx",esp:"Protocolos especializados para materiales peligrosos."},
+    {n:"Transportes Industriales del Bajío",cob:["León","Querétaro","Guadalajara"],r:3.8,carga:["Sobredimensionada / maquinaria","Carga seca general"],unidad:["Plataforma","Caja seca 53'"],mod:["Especializado"],tel:"477 555 0224",mail:"info@tibajio.mx",esp:"Traslado de línea blanca y equipo industrial."},
+    {n:"Fletera Occidente",cob:["Guadalajara","Manzanillo","Tijuana"],r:4.5,carga:["Contenedores","Carga seca general"],unidad:["Caja seca 53'"],mod:["Spot","Dedicado"],tel:"33 5550 2350",mail:"ops@fleteraoccidente.mx",esp:"Conexión constante entre el puerto de Manzanillo y el Bajío."},
+    {n:"Autotransportes Frontera Norte",cob:["Tijuana","Hermosillo","Nuevo Laredo"],r:3.7,carga:["Carga seca general","Paquetería"],unidad:["Torton / van","Caja seca 53'"],mod:["Spot"],tel:"664 555 0246",mail:"info@fronteranorte.mx",esp:"Especialistas en cruces fronterizos múltiples."},
+    {n:"Logística Integral del Sureste",cob:["Mérida","Veracruz","Puebla"],r:4.4,carga:["Carga seca general","Carga refrigerada","Paquetería"],unidad:["Caja seca 53'","Refrigerado (reefer)","Torton / van"],mod:["Spot","Dedicado"],tel:"999 555 0257",mail:"contacto@logsureste.mx",esp:"Cobertura amplia con flota diversificada en el sureste."},
+    {n:"Transportes Especializados Cárdenas",cob:["Lázaro Cárdenas","Guadalajara","Toluca","Ciudad de México"],r:4.6,carga:["Contenedores","Sobredimensionada / maquinaria"],unidad:["Caja seca 53'","Low boy"],mod:["Especializado","Dedicado"],tel:"753 555 0268",mail:"info@tecardenas.mx",esp:"Enlace directo entre el puerto de Lázaro Cárdenas y el centro del país."}
+  ];
+
+  /* ---------- Generador determinista de la red (860 empresas) ----------
+     Solo ~14 flotas grandes tienen cobertura amplia (como en el sector real);
+     el resto son regionales. Cada tipo de carga tiene nacionales que lo cubren
+     en los 32 estados, así que ninguna ruta regresa vacía.                   */
+  function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+  var rnd = mulberry32(20260724);
+  function pick(arr){ return arr[Math.floor(rnd()*arr.length)]; }
+  function pickN(arr,n){ var c=arr.slice(),o=[]; while(o.length<n && c.length){ o.push(c.splice(Math.floor(rnd()*c.length),1)[0]); } return o; }
+
+  var UNIT_POR_CARGA = {
+    "Carga seca general":["Caja seca 53'","Torton / van"],
+    "Carga refrigerada":["Refrigerado (reefer)"],
+    "Carga peligrosa":["Pipa","Caja seca 53'"],
+    "Granel":["Tolva"],
+    "Sobredimensionada / maquinaria":["Low boy","Plataforma"],
+    "Paquetería":["Torton / van","Caja seca 53'"],
+    "Contenedores":["Plataforma","Caja seca 53'"]
+  };
+  var LADAS = {"Ciudad de México":"55","Guadalajara":"33","Monterrey":"81","Querétaro":"442","Puebla":"222","León":"477","Tijuana":"664","Mérida":"999","Veracruz":"229","Toluca":"722","San Luis Potosí":"444","Saltillo":"844","Nuevo Laredo":"867","Manzanillo":"314","Lázaro Cárdenas":"753","Culiacán":"667","Hermosillo":"662"};
+  function nacional(n,cg,un,mods,r,refs,fleet,since,esp,mailu,feats){
+    return {n:n,cob:ESTADOS.slice(),r:r,carga:cg,unidad:un,mod:mods,motriz:motricesDe(cg),refs:refs,fleet:fleet,since:since,
+            tel:"800 "+(100+Math.floor(rnd()*900))+" "+(1000+Math.floor(rnd()*9000)),mail:mailu,esp:esp,home:"Ciudad de México",feats:feats};
+  }
+  var nacionales = [
+    nacional("Transportes Nacionales de México",["Carga seca general","Paquetería","Contenedores"],["Caja seca 53'","Torton / van","Plataforma"],["Spot","Dedicado"],4.5,63,420,1988,"La flota generalista más grande de la red: salidas diarias en los seis corredores.","contacto@tnmx.mx",["Monitoreo GPS 24/7","Centro de monitoreo propio","Entregas a tiempo: 96%","Seguro de carga vigente"]),
+    nacional("Red Logística Azteca",["Carga seca general","Granel","Contenedores"],["Caja seca 53'","Torton / van","Tolva","Plataforma"],["Spot","Dedicado","Especializado"],4.1,44,310,1996,"Cobertura en los 32 estados con patios propios en 9 ciudades.","operaciones@redazteca.mx",["Patios propios","Monitoreo GPS 24/7","Viaje redondo disponible"]),
+    nacional("Autolíneas del Altiplano",["Carga seca general","Paquetería"],["Caja seca 53'","Torton / van"],["Spot","Dedicado"],4.4,38,180,1999,"Carga seca y paquetería con consolidado nacional puerta a puerta.","ventas@altiplano.mx",["Monitoreo GPS 24/7","Respuesta a cotización <2 h","Entregas a tiempo: 95%"]),
+    nacional("Frío Express Nacional",["Carga refrigerada"],["Refrigerado (reefer)"],["Spot","Dedicado","Especializado"],4.6,51,145,2003,"Cadena de frío de punta a punta con termógrafo certificado por viaje.","frio@frioexpress.mx",["Cadena de frío validada","Termógrafo en cabina","Monitoreo GPS 24/7","Entregas a tiempo: 97%"]),
+    nacional("Termo Rutas de México",["Carga refrigerada","Paquetería"],["Refrigerado (reefer)","Torton / van","Caja seca 53'"],["Spot","Dedicado"],3.9,22,90,2011,"Refrigerado multiparada para cadenas de autoservicio y farmacias.","trafico@termorutas.mx",["Cadena de frío validada","Monitoreo GPS 24/7"]),
+    nacional("Química Trans Nacional",["Carga peligrosa"],["Pipa","Caja seca 53'"],["Especializado","Dedicado"],4.3,33,120,1994,"Materiales peligrosos con permisos SCT completos y escolta cuando aplica.","seguridad@quimicatrans.mx",["Permiso Hazmat SCT","Operadores certificados","Custodia disponible","Monitoreo GPS 24/7"]),
+    nacional("Pipas y Graneles del País",["Carga peligrosa","Granel"],["Pipa","Tolva","Caja seca 53'"],["Spot","Especializado"],3.8,19,85,2007,"Líquidos y granel industrial en cualquier ruta federal.","contacto@pipasygraneles.mx",["Permiso Hazmat SCT","Monitoreo GPS 24/7"]),
+    nacional("Granelera Mexicana",["Granel"],["Tolva"],["Spot","Dedicado","Especializado"],4.2,29,160,1991,"Granel agrícola y minero con básculas certificadas en origen y destino.","ventas@granelera.mx",["Básculas certificadas","Viaje redondo disponible","Monitoreo GPS 24/7"]),
+    nacional("Mega Plataformas MX",["Sobredimensionada / maquinaria","Contenedores"],["Low boy","Plataforma","Caja seca 53'"],["Especializado","Dedicado"],4.5,40,110,2001,"Proyectos industriales y contenedores con maniobras incluidas.","proyectos@megaplataformas.mx",["Ingeniería de ruta","Operadores certificados","Seguro de carga vigente"]),
+    nacional("Maniobras y Proyectos Pesados",["Sobredimensionada / maquinaria"],["Low boy","Plataforma"],["Especializado","Spot"],4.7,47,95,1986,"Sobredimensionada con ingeniería de ruta y permisos especiales.","info@mppesados.mx",["Ingeniería de ruta","Permisos especiales SCT","Custodia disponible"]),
+    nacional("Paquexpress Federal",["Paquetería"],["Torton / van","Caja seca 53'"],["Spot","Dedicado","Especializado"],4.0,35,240,2009,"Paquetería y consolidado con entrega en todo el país.","clientes@paquexpress.mx",["Evidencia de entrega digital","Monitoreo GPS 24/7","Entregas a tiempo: 94%"]),
+    nacional("Contenedores de México",["Contenedores"],["Plataforma","Caja seca 53'"],["Spot","Especializado"],4.4,31,175,1998,"Arrastre de contenedores desde los tres puertos principales.","puertos@contenedoresmx.mx",["Maniobras en puerto","Monitoreo GPS 24/7","Viaje redondo disponible"])
+  ];
+
+  /* Referentes reales del sector — perfiles ilustrativos para la demo académica,
+     sin afiliación. Teléfonos y correos son inventados; el sitio web es el oficial. */
+  function referente(n,home,cob,cg,un,motriz,mods,r,refs,fleet,since,esp,feats,web,tel,mail){
+    return {n:n,home:home,cob:cob,carga:cg,unidad:un,motriz:motriz,mod:mods,r:r,refs:refs,fleet:fleet,since:since,
+            tel:tel,mail:mail,web:web,esp:esp,feats:feats,real:true};
+  }
+  var reales = [
+    referente("Transportes Castores","Ciudad de México",ESTADOS.slice(),["Carga seca general","Paquetería"],["Caja seca 53'","Torton / van"],["Camioneta 3.5 t","Rabón (C2)","Torton (C3)","Tractocamión (T3-S2)","Full (T3-S2-R4)"],["Spot","Dedicado"],4.7,88,1500,1972,"Carga consolidada y LTL con red propia de terminales en todo el país.",["Red propia de terminales","Monitoreo GPS 24/7","Entregas a tiempo: 97%"],"castores.com.mx","55 5310 6884","contacto@castores.com.mx"),
+    referente("Autolíneas Tres Guerras","Querétaro",ESTADOS.slice(),["Carga seca general","Paquetería"],["Caja seca 53'","Torton / van"],["Camioneta 3.5 t","Rabón (C2)","Torton (C3)","Tractocamión (T3-S2)"],["Spot","Dedicado"],4.5,74,1200,1935,"Pionera del autotransporte mexicano: consolidado, dedicado y almacenaje desde 1935.",["Monitoreo GPS 24/7","Seguro de carga vigente","Entregas a tiempo: 96%"],"tresguerras.com.mx","442 296 3040","clientes@tresguerras.com.mx"),
+    referente("Estafeta","Ciudad de México",ESTADOS.slice(),["Paquetería"],["Torton / van","Caja seca 53'"],["Última milla / utilitario","Camioneta 1.5 t","Camioneta 3.5 t","Rabón (C2)","Torton (C3)"],["Spot","Dedicado"],4.4,95,2000,1979,"Paquetería y última milla con hub terrestre-aéreo en San Luis Potosí.",["Evidencia de entrega digital","Rastreo en línea","Entregas a tiempo: 96%"],"estafeta.com","55 5270 8300","atencion@estafeta.com"),
+    referente("Paquetexpress","Culiacán",ESTADOS.slice(),["Paquetería","Carga seca general"],["Torton / van","Caja seca 53'"],["Última milla / utilitario","Camioneta 3.5 t","Rabón (C2)","Torton (C3)","Tractocamión (T3-S2)"],["Spot","Dedicado"],4.3,61,900,1994,"Paquetería y consolidado con raíces en el Pacífico y cobertura nacional.",["Rastreo en línea","Monitoreo GPS 24/7"],"paquetexpress.com.mx","667 758 8000","servicio@paquetexpress.com.mx"),
+    referente("Transportes Pitic","Hermosillo",["Sonora","Baja California","Baja California Sur","Sinaloa","Chihuahua","Nuevo León","Tamaulipas","Jalisco","Ciudad de México","Estado de México"],["Carga seca general","Carga refrigerada"],["Caja seca 53'","Refrigerado (reefer)"],["Torton (C3)","Tractocamión (T3-S2)","Full (T3-S2-R4)"],["Spot","Dedicado"],4.8,79,850,1943,"Referente del corredor noroeste: seca y refrigerada con seguridad de primer nivel.",["Certificación C-TPAT","Monitoreo GPS 24/7","Custodia disponible","Entregas a tiempo: 98%"],"transportespitic.com","662 289 0800","ventas@transportespitic.com"),
+    referente("Autotanques Nieto","Querétaro",["Querétaro","Ciudad de México","Estado de México","Jalisco","Nuevo León","San Luis Potosí","Puebla","Veracruz","Guanajuato","Hidalgo"],["Carga peligrosa","Granel"],["Pipa"],["Torton (C3)","Tractocamión (T3-S2)"],["Especializado","Dedicado"],4.6,68,700,1958,"Líder en químicos y líquidos a granel; protocolo Hazmat en toda la flota.",["Permiso Hazmat SCT","Operadores certificados","Monitoreo GPS 24/7"],"autotanquesnieto.com.mx","442 211 6500","contacto@autotanquesnieto.com.mx"),
+    referente("Grupo Trayecto","Saltillo",["Coahuila","Nuevo León","Tamaulipas","San Luis Potosí","Querétaro","Ciudad de México","Jalisco","Veracruz","Guanajuato","Zacatecas"],["Granel","Carga peligrosa"],["Tolva","Pipa"],["Torton (C3)","Tractocamión (T3-S2)","Full (T3-S2-R4)"],["Especializado","Dedicado"],4.5,52,1100,1985,"Tolvas y autotanques para granel industrial en el corredor noreste.",["Permiso Hazmat SCT","Básculas certificadas","Monitoreo GPS 24/7"],"grupotrayecto.com","844 411 8000","comercial@grupotrayecto.com"),
+    referente("Tradelossa","Monterrey",["Nuevo León","Coahuila","Tamaulipas","San Luis Potosí","Querétaro","Ciudad de México","Estado de México","Jalisco","Veracruz","Michoacán","Colima","Sonora"],["Sobredimensionada / maquinaria"],["Low boy","Plataforma"],["Tractocamión (T3-S2)"],["Especializado"],4.8,57,300,1996,"Heavy haul: maquinaria y proyectos sobredimensionados con ingeniería de ruta propia.",["Ingeniería de ruta","Permisos especiales SCT","Custodia disponible"],"tradelossa.com","81 8748 0100","proyectos@tradelossa.com"),
+    referente("Egoba","Querétaro",["Querétaro","Ciudad de México","Estado de México","Jalisco","Colima","Michoacán","Veracruz","San Luis Potosí","Guanajuato","Nuevo León"],["Contenedores"],["Plataforma","Caja seca 53'"],["Tractocamión (T3-S2)","Full (T3-S2-R4)"],["Dedicado","Especializado"],4.4,49,650,1968,"Intermodal y arrastre de contenedores entre los puertos y el Bajío.",["Maniobras en puerto","Certificación C-TPAT","Monitoreo GPS 24/7"],"egoba.com.mx","442 238 8400","trafico@egoba.com.mx"),
+    referente("Transportes Marva","Ciudad de México",["Ciudad de México","Estado de México","Veracruz","Colima","Michoacán","Puebla","Querétaro","Jalisco","Nuevo León","Tabasco"],["Contenedores","Carga seca general"],["Plataforma","Caja seca 53'"],["Tractocamión (T3-S2)","Full (T3-S2-R4)"],["Spot","Dedicado","Especializado"],4.5,58,500,1945,"Especialista intermodal: contenedores, transfers y última milla portuaria.",["Maniobras en puerto","Monitoreo GPS 24/7","Viaje redondo disponible"],"marva.com.mx","55 5567 0900","ventas@marva.com.mx"),
+    referente("Transcooler","Guadalajara",["Jalisco","Ciudad de México","Estado de México","Nuevo León","Baja California","Sinaloa","Sonora","Querétaro","Guanajuato","Chihuahua"],["Carga refrigerada"],["Refrigerado (reefer)"],["Camioneta 3.5 t","Torton (C3)","Tractocamión (T3-S2)"],["Dedicado","Especializado"],4.6,44,420,1993,"Cadena de frío para alimentos y farma con termógrafos certificados por viaje.",["Cadena de frío validada","Termógrafo en cabina","Monitoreo GPS 24/7"],"transcooler.com.mx","33 3810 4400","frio@transcooler.com.mx"),
+    referente("Transportes Julián de Obregón","León",["Guanajuato","Jalisco","Querétaro","San Luis Potosí","Ciudad de México","Estado de México","Nuevo León","Aguascalientes","Puebla","Michoacán"],["Carga seca general"],["Caja seca 53'","Torton / van"],["Rabón (C2)","Torton (C3)","Tractocamión (T3-S2)"],["Spot","Dedicado"],4.4,66,800,1940,"Decana del Bajío: carga general y consolidado desde 1940.",["Monitoreo GPS 24/7","Seguro de carga vigente","Entregas a tiempo: 95%"],"tjo.com.mx","477 710 7700","servicio@tjo.com.mx")
+  ];
+
+  var PREF=["Transportes","Fletes","Autotransportes","Logística","Autolíneas","Fletera","Grupo Logístico","Cargas","Traslados","Rutas","Camiones","Transportadora"];
+  var MID=["del Norte","del Centro","del Golfo","del Pacífico","del Sureste","de Occidente","Azteca","Real","Milenio","Cóndor","Halcón","Jaguar","Relámpago","Tolteca","Chapala","Bravo","Sierra Alta","Altiplano","Horizonte","Libertad","Victoria","Continental","Insurgentes","Dorado","Quetzal","Anáhuac","Camino Real","La Silla","Sonora","Yucatán","Laguna","del Valle","del Bajío Sur","Panamericana","Interceánica"];
+  var SURN=["Hernández","García","Martínez","López","Ramírez","Torres","Vázquez","Mendoza","Aguilar","Salazar","Villarreal","Treviño","Garza","Ochoa","Ibarra","Zavala","Corona","Del Río","Montes","Rocha"];
+  var SUF=["","","","","S.A. de C.V.","Express","Cargo","Nacional"];
+  var MAILP=["contacto","ventas","operaciones","trafico","info"];
+  var usados = {};
+  curadas.concat(nacionales, reales).forEach(function(e){ usados[e.n.toLowerCase()]=1; });
+  function nombreUnico(home){
+    for(var i=0;i<80;i++){
+      var t = rnd(), n;
+      if(t < .38){ n = pick(PREF)+" "+pick(MID); var s = pick(SUF); if(s){ n += " "+s; } }
+      else if(t < .68){ n = pick(PREF)+" "+pick(SURN)+pick([""," Hnos."," e Hijos"]); }
+      else if(t < .84){ n = pick(["Transportes de","Autotransportes de","Fletes de","Transportadora de"])+" "+home; }
+      else { n = pick(SURN)+" "+pick(["Logística","Transportes","Fletes"])+pick(["",""," MX"]); }
+      if(!usados[n.toLowerCase()]){ usados[n.toLowerCase()]=1; return n; }
+    }
+    var alt = pick(PREF)+" "+pick(SURN)+" "+pick(MID);
+    if(usados[alt.toLowerCase()]){ alt += " "+(10+Math.floor(rnd()*89)); }
+    usados[alt.toLowerCase()]=1; return alt;
+  }
+  function slug(n){
+    return n.toLowerCase().replace(/s\.a\. de c\.v\.|y asociados/g,"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"").slice(0,16) || "empresa";
+  }
+  function genRegional(){
+    var home = pick(ciudades);
+    var nombre = nombreUnico(home);
+    var homeEstado = CITY_ESTADO[home];
+    var zonaEstados = null;
+    for(var i=0;i<ZONAS.length;i++){ if(ZONAS[i].n === ZONA_DE[homeEstado]){ zonaEstados = ZONAS[i].e; break; } }
+    var cob=[homeEstado];
+    if(rnd() >= .12){ /* 12% son puramente locales: operan dentro de un solo estado */
+      pickN(zonaEstados.filter(function(s){return s!==homeEstado;}), 1+Math.floor(rnd()*3)).forEach(function(s){ if(cob.indexOf(s)===-1){ cob.push(s); } });
+      if(rnd()<.3){ var ex=pick(ESTADOS); if(cob.indexOf(ex)===-1){ cob.push(ex); } }
+    }
+    var nc = rnd()<.5?1:(rnd()<.75?2:3);
+    var cg = pickN(cargas,nc);
+    if(cg.indexOf("Carga seca general")===-1 && rnd()<.45){ cg[0]="Carga seca general"; }
+    cg = cg.filter(function(c,i){ return cg.indexOf(c)===i; });
+    var un=[];
+    cg.forEach(function(c){ UNIT_POR_CARGA[c].forEach(function(u){ if(un.indexOf(u)===-1 && rnd()<.85){ un.push(u); } }); });
+    if(!un.length){ un=[UNIT_POR_CARGA[cg[0]][0]]; }
+    var mods=["Spot"];
+    if(rnd()<.45){ mods.push("Dedicado"); }
+    if((cg.indexOf("Carga peligrosa")!==-1||cg.indexOf("Sobredimensionada / maquinaria")!==-1||cg.indexOf("Carga refrigerada")!==-1)&&rnd()<.8){ mods.push("Especializado"); }
+    else if(rnd()<.12){ mods.push("Especializado"); }
+    var esNueva = rnd()<.04;
+    var r = esNueva? null : Math.min(5, Math.round((3.1+rnd()*1.2+rnd()*.8)*10)/10);
+    var refs = esNueva? 0 : Math.max(1, Math.round((r-2.8)*14*rnd()+rnd()*8));
+    var fr = rnd();
+    var fleet = fr<.6? 1+Math.floor(rnd()*5) : fr<.88? 6+Math.floor(rnd()*25) : fr<.97? 31+Math.floor(rnd()*70) : 101+Math.floor(rnd()*120);
+    var since = 1985+Math.floor(rnd()*41);
+    var lada = LADAS[home];
+    var tel = lada.length === 2
+      ? lada+" "+(1000+Math.floor(rnd()*9000))+" "+(1000+Math.floor(rnd()*9000))
+      : lada+" "+(100+Math.floor(rnd()*900))+" "+(1000+Math.floor(rnd()*9000));
+    var mail = pick(MAILP)+"@"+slug(nombre)+(rnd()<.6?".mx":".com.mx");
+    /* Atributos que los embarcadores más pesan al elegir transportista:
+       seguridad (GPS/custodia), cumplimiento (OTD/citas), formalidad
+       (seguro, permisos), tecnología y certificaciones. */
+    var feats = [];
+    if(rnd()<.78){ feats.push("Monitoreo GPS 24/7"); }
+    if(rnd()<.6){ feats.push("Seguro de carga vigente"); }
+    if(rnd()<.5){ feats.push("Entregas a tiempo: "+(92+Math.floor(rnd()*8))+"%"); }
+    if(cg.indexOf("Carga peligrosa")!==-1){ feats.push("Permiso Hazmat SCT"); }
+    if(cg.indexOf("Carga refrigerada")!==-1){ feats.push(rnd()<.5?"Cadena de frío validada":"Termógrafo en cabina"); }
+    var frontera = ["Baja California","Sonora","Chihuahua","Coahuila","Nuevo León","Tamaulipas"].some(function(s){ return cob.indexOf(s)!==-1; });
+    if(frontera && rnd()<.4){ feats.push("Certificación C-TPAT"); }
+    if(fleet>50&&rnd()<.6){ feats.push("Centro de monitoreo propio"); }
+    if(rnd()<.3){ feats.push("Viaje redondo disponible"); }
+    if(rnd()<.25){ feats.push("Respuesta a cotización <2 h"); }
+    if(rnd()<.2){ feats.push("Operadores certificados"); }
+    if(rnd()<.12){ feats.push("Programa Transporte Limpio"); }
+    if(!feats.length){ feats.push("Seguro de carga vigente"); }
+    feats = feats.slice(0,4);
+    var mtValidas = motricesDe(cg);
+    var motriz = pickN(mtValidas, 1+Math.floor(rnd()*Math.min(3, mtValidas.length)));
+    if(!motriz.length){ motriz = [mtValidas[0]]; }
+    var cgLow = cg[0].toLowerCase();
+    var destinoTxt = cob[1] || ("todo "+homeEstado);
+    var esp = pick([
+      "Salidas programadas "+homeEstado+"–"+destinoTxt+" con citas cumplidas y evidencia de entrega.",
+      "Especialistas en "+cgLow+"; "+fleet+" unidad"+(fleet===1?"":"es")+" con GPS y seguro de carga.",
+      "Base en "+home+"; estatus del viaje en tiempo real.",
+      "Cobertura "+homeEstado+"–"+destinoTxt+" con retorno disponible para tarifa de viaje redondo.",
+      "Desde "+since+" moviendo "+cgLow+" para plantas y CEDIS de la región."
+    ]);
+    return {n:nombre,cob:cob,r:r,carga:cg,unidad:un,motriz:motriz,mod:mods,tel:tel,mail:mail,esp:esp,refs:refs,fleet:fleet,since:since,home:home,feats:feats};
+  }
+  curadas.forEach(function(e){
+    e.refs = 6+Math.floor((e.r-3.4)*22+rnd()*10);
+    e.fleet = 4+Math.floor(rnd()*34);
+    e.since = 1989+Math.floor(rnd()*27);
+    e.home = e.cob[0];
+    e.cob = e.cob.map(function(c){ return CITY_ESTADO[c] || c; }).filter(function(s,i,a){ return a.indexOf(s)===i; });
+    e.motriz = motricesDe(e.carga);
+    var f = ["Monitoreo GPS 24/7"];
+    if(e.carga.indexOf("Carga refrigerada")!==-1){ f.push("Cadena de frío validada"); }
+    if(e.carga.indexOf("Carga peligrosa")!==-1){ f.push("Permiso Hazmat SCT"); }
+    if(e.carga.indexOf("Sobredimensionada / maquinaria")!==-1){ f.push("Permisos especiales SCT"); }
+    f.push(rnd()<.5?"Seguro de carga vigente":"Entregas a tiempo: "+(93+Math.floor(rnd()*6))+"%");
+    e.feats = f.slice(0,4);
+  });
+  var regionales = [];
+  var META = 860 - curadas.length - nacionales.length - reales.length;
+  while(regionales.length < META){ regionales.push(genRegional()); }
+  var empresas = curadas.concat(reales, nacionales, regionales);
+
+  /* ---------- Utilidades ---------- */
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function $(id){ return document.getElementById(id); }
+  function fmt(n, dec){
+    return new Intl.NumberFormat('es-MX',{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0}).format(n);
+  }
+  function digits(s){ return String(s).replace(/\D/g,''); }
+
+  /* ---------- Selects y chips de formulario ---------- */
+  function fillSelect(id, items, placeholder){
+    var s = $(id), html = '<option value="">'+esc(placeholder)+'</option>';
+    items.forEach(function(i){ html += '<option value="'+esc(i)+'">'+esc(i)+'</option>'; });
+    s.innerHTML = html;
+  }
+  function fillSelectEstados(id, placeholder){
+    var s = $(id), html = '<option value="">'+esc(placeholder)+'</option>';
+    ZONAS.forEach(function(z){
+      html += '<optgroup label="Zona '+esc(z.n)+'">';
+      z.e.forEach(function(st){ html += '<option value="'+esc(st)+'">'+esc(st)+'</option>'; });
+      html += '</optgroup>';
+    });
+    s.innerHTML = html;
+  }
+  fillSelectEstados('cs-origen', 'Selecciona estado de origen');
+  fillSelectEstados('cs-destino', 'Selecciona estado de destino');
+  fillSelect('cs-carga', cargas, 'Selecciona tipo de carga');
+  fillSelect('cs-motriz', MOTRICES, 'Cualquiera');
+  fillSelect('cs-unidad', unidades, 'Cualquiera');
+  fillSelect('cs-modalidad', modalidades, 'Cualquiera');
+  /* Los filtros de unidad se acotan al tipo de carga elegido:
+     así ninguna combinación alcanzable se queda sin resultados. */
+  function refreshUnitSelects(){
+    var c = $('cs-carga').value;
+    var mPrev = $('cs-motriz').value, uPrev = $('cs-unidad').value;
+    var mOps = c ? MOTRIZ_POR_CARGA[c] : MOTRICES;
+    var uOps = c ? UNIT_POR_CARGA[c] : unidades;
+    fillSelect('cs-motriz', mOps, 'Cualquiera');
+    fillSelect('cs-unidad', uOps, 'Cualquiera');
+    if(mOps.indexOf(mPrev) !== -1){ $('cs-motriz').value = mPrev; }
+    if(uOps.indexOf(uPrev) !== -1){ $('cs-unidad').value = uPrev; }
+  }
+  $('cs-carga').addEventListener('change', refreshUnitSelects);
+
+  function buildChecks(containerId, items){
+    var c = $(containerId), html = '';
+    items.forEach(function(item, idx){
+      var id = containerId+'-'+idx;
+      html += '<label class="check-item" for="'+id+'"><input type="checkbox" id="'+id+'" value="'+esc(item)+'">'+esc(item)+'</label>';
+    });
+    c.innerHTML = html;
+    c.addEventListener('change', function(e){
+      var input = e.target;
+      if(input && input.type === 'checkbox'){
+        input.closest('.check-item').classList.toggle('checked', input.checked);
+      }
+    });
+  }
+  (function buildEstadoChecks(){
+    var c = $('reg-cobertura'), html = '', idx = 0;
+    ZONAS.forEach(function(z){
+      html += '<span class="zone-lbl">'+esc(z.n)+'</span>';
+      z.e.forEach(function(s){
+        var id = 'reg-cob-'+(idx++);
+        html += '<label class="check-item" for="'+id+'"><input type="checkbox" id="'+id+'" value="'+esc(s)+'">'+esc(s)+'</label>';
+      });
+    });
+    c.innerHTML = html;
+    c.addEventListener('change', function(e){
+      var input = e.target;
+      if(input && input.type === 'checkbox'){
+        input.closest('.check-item').classList.toggle('checked', input.checked);
+      }
+    });
+  })();
+  buildChecks('reg-carga', cargas);
+  buildChecks('reg-motriz', MOTRICES);
+  buildChecks('reg-unidad', unidades);
+  buildChecks('reg-modalidad', modalidades);
+  var SERVICIOS = ["Monitoreo GPS 24/7","Seguro de carga vigente","Custodia disponible","Operadores certificados","Certificación C-TPAT","Permiso Hazmat SCT","Cadena de frío validada","Patios propios"];
+  buildChecks('reg-servicios', SERVICIOS);
+  fillSelect('reg-base', ciudades, 'Selecciona tu base principal');
+  function getChecked(containerId){
+    return Array.prototype.slice.call(document.querySelectorAll('#'+containerId+' input:checked')).map(function(i){ return i.value; });
+  }
+
+  /* ---------- Buscador: motor de resultados ---------- */
+  var lastRegistered = null;
+  var lastResults = [], lastQuery = null, visibleCount = 0, PAGE = 8, sortMode = 'calificacion';
+  function ratingValue(e){ return typeof e.r === 'number' ? e.r : -1; }
+  function badgeHtml(e){
+    if(typeof e.r !== 'number'){ return '<div class="r-rate new"><b>NUEVA</b></div>'; }
+    return '<div class="r-rate"><svg><use href="#i-star"/></svg><b>'+e.r.toFixed(1)+'</b></div>';
+  }
+  function resetResultsUI(msg){
+    $('cs-error').textContent = msg || '';
+    $('cs-resultados').innerHTML = '';
+    $('cs-meta').style.display = 'none';
+    $('cs-toolbar').hidden = true;
+    $('cs-inicial').style.display = 'block';
+    $('hdr-count').textContent = '— resultados';
+  }
+  function sortResults(arr){
+    var a = arr.slice();
+    if(sortMode === 'referencias'){
+      a.sort(function(x,y){ return ((y.refs||0)-(x.refs||0)) || (ratingValue(y)-ratingValue(x)) || x.n.localeCompare(y.n,'es'); });
+    } else if(sortMode === 'flota'){
+      a.sort(function(x,y){ return ((y.fleet||0)-(x.fleet||0)) || (ratingValue(y)-ratingValue(x)) || x.n.localeCompare(y.n,'es'); });
+    } else if(sortMode === 'nombre'){
+      a.sort(function(x,y){ return x.n.localeCompare(y.n,'es'); });
+    } else {
+      a.sort(function(x,y){ return (ratingValue(y)-ratingValue(x)) || ((y.refs||0)-(x.refs||0)) || x.n.localeCompare(y.n,'es'); });
+    }
+    return a;
+  }
+  function refsLabel(e){
+    if(!e.refs){ return 'Sin referencias aún'; }
+    return e.refs + (e.refs === 1 ? ' referencia verificada' : ' referencias verificadas');
+  }
+  function renderCard(e, origen, destino, esTop){
+    var tags = '';
+    e.carga.forEach(function(t){ tags += '<span class="tag">'+esc(t)+'</span>'; });
+    (e.motriz||[]).forEach(function(t){ tags += '<span class="tag unit">'+esc(t)+'</span>'; });
+    e.unidad.forEach(function(t){ tags += '<span class="tag unit">'+esc(t)+'</span>'; });
+    var esLocal = origen === destino;
+    if(e.cob.length >= 25){
+      tags += '<span class="tag hit">'+esc(origen)+'</span>' + (esLocal?'':'<span class="tag hit">'+esc(destino)+'</span>') +
+              '<span class="tag nat">Cobertura nacional · 32 estados</span>';
+    } else if(e.cob.length > 7){
+      var resto = e.cob.filter(function(t){ return t !== origen && t !== destino; });
+      tags += '<span class="tag hit">'+esc(origen)+'</span>' + (esLocal?'':'<span class="tag hit">'+esc(destino)+'</span>');
+      resto.slice(0,4).forEach(function(t){ tags += '<span class="tag">'+esc(t)+'</span>'; });
+      if(resto.length > 4){ tags += '<span class="tag">+'+(resto.length-4)+' estados</span>'; }
+    } else {
+      e.cob.forEach(function(t){
+        var hit = (t === origen || t === destino) ? ' hit' : '';
+        tags += '<span class="tag'+hit+'">'+esc(t)+'</span>';
+      });
+    }
+    var telDig = digits(e.tel);
+    var telHref = telDig.length === 10 ? 'tel:+52'+telDig : 'tel:'+telDig;
+    var ribbon = esTop && ratingValue(e) >= 4.5 && (e.refs||0) >= 20;
+    var rb = '<div class="rb-row">' +
+      '<span class="rb ok"><svg><use href="#i-shield"/></svg>Verificada</span>' +
+      '<span class="rb"><svg><use href="#i-doc"/></svg>'+refsLabel(e)+'</span>' +
+      (e.fleet ? '<span class="rb"><svg><use href="#i-truck"/></svg>Flota: '+e.fleet+' unidad'+(e.fleet===1?'':'es')+'</span>' : '') +
+      (e.since ? '<span class="rb"><svg><use href="#i-clock"/></svg>Desde '+e.since+'</span>' : '') +
+      '</div>';
+    var featsRow = (e.feats && e.feats.length)
+      ? '<div class="feat-row">'+e.feats.slice(0,4).map(function(f){ return '<span class="ftag"><svg><use href="#i-bolt"/></svg>'+esc(f)+'</span>'; }).join('')+'</div>'
+      : '';
+    var contacto = '<a href="'+telHref+'"><svg><use href="#i-phone"/></svg>'+esc(e.tel)+'</a>' +
+      '<a href="mailto:'+esc(e.mail)+'"><svg><use href="#i-mail"/></svg>'+esc(e.mail)+'</a>' +
+      (e.web ? '<a href="https://'+esc(e.web)+'" target="_blank" rel="noopener"><svg><use href="#i-globe"/></svg>Sitio web</a>' : '');
+    return '<article class="r-card'+(ribbon?' top':'')+'">' +
+      (ribbon ? '<span class="top-ribbon">Top de la ruta</span>' : '') +
+      '<div class="r-top">'+badgeHtml(e) +
+      '<div style="flex:1;min-width:0;"><div class="r-name-row"><span class="r-name">'+esc(e.n)+'</span>' +
+      '<span class="r-pills">'+(e.real?'<span class="ref-pill">Referente del sector</span>':'')+
+      e.mod.map(function(m){ return '<span class="mod-pill">'+esc(m)+'</span>'; }).join('')+'</span></div>' +
+      '<p class="r-desc">'+esc(e.esp)+'</p></div></div>' +
+      rb +
+      featsRow +
+      '<div class="tag-row">'+tags+'</div>' +
+      '<div class="r-contact">' + contacto +
+      '<span class="cov"><svg style="width:13px;height:13px;"><use href="#i-pin"/></svg>'+e.cob.length+' estado'+(e.cob.length===1?'':'s')+' de cobertura</span>' +
+      '</div></article>';
+  }
+  function paint(){
+    if(!lastQuery){ return; }
+    var sorted = sortResults(lastResults);
+    var slice = sorted.slice(0, visibleCount);
+    var html = slice.map(function(e,i){
+      return renderCard(e, lastQuery.o, lastQuery.d, i === 0 && sortMode === 'calificacion');
+    }).join('');
+    var rem = sorted.length - slice.length;
+    if(rem > 0){
+      html += '<div class="more-wrap"><button type="button" id="cs-more" class="btn btn-line">Mostrar '+Math.min(PAGE,rem)+' más · quedan '+rem+'</button></div>';
+    }
+    $('cs-resultados').innerHTML = html;
+  }
+  function runSearch(opts){
+    opts = opts || {};
+    var origen = $('cs-origen').value, destino = $('cs-destino').value,
+        carga = $('cs-carga').value, unidad = $('cs-unidad').value,
+        motriz = $('cs-motriz').value, modalidad = $('cs-modalidad').value;
+    if(!origen || !destino){ resetResultsUI('Selecciona estado de origen y de destino.'); return; }
+    if(!carga){ resetResultsUI('Selecciona un tipo de carga.'); return; }
+    $('cs-error').textContent = '';
+    $('cs-inicial').style.display = 'none';
+    lastQuery = {o:origen, d:destino, c:carga, u:unidad, mt:motriz, m:modalidad};
+    lastResults = empresas.filter(function(e){
+      return e.cob.indexOf(origen) !== -1 && e.cob.indexOf(destino) !== -1 &&
+             e.carga.indexOf(carga) !== -1 &&
+             (!motriz || (e.motriz && e.motriz.indexOf(motriz) !== -1)) &&
+             (!unidad || e.unidad.indexOf(unidad) !== -1) &&
+             (!modalidad || e.mod.indexOf(modalidad) !== -1);
+    });
+    var n = lastResults.length;
+    var esLocal = origen === destino;
+    $('hdr-count').textContent = n + ' resultado' + (n === 1 ? '' : 's');
+    var meta = $('cs-meta');
+    meta.style.display = 'flex';
+    meta.innerHTML = (esLocal
+      ? '<span class="city">'+esc(origen)+'</span><span class="rm-local">Viaje local · mismo estado</span>'
+      : '<span class="city">'+esc(origen)+'</span><span class="ln"></span>' +
+        '<svg><use href="#i-truck"/></svg><span class="ln"></span><span class="city">'+esc(destino)+'</span>') +
+      '<span class="rm-note">'+esc(carga)+(motriz ? ' · '+esc(motriz) : '')+(unidad ? ' · '+esc(unidad) : '')+(modalidad ? ' · '+esc(modalidad) : '')+'</span>';
+    if(n === 0){
+      $('cs-toolbar').hidden = true;
+      $('cs-resultados').innerHTML = '<div class="empty-state"><p class="t">Sin coincidencias</p>' +
+        '<p>Ninguna empresa cubre esta combinación exacta. Suele resolverse dejando unidad motriz o remolque en «Cualquiera», o cambiando la modalidad.</p>' +
+        '<button type="button" class="btn btn-line" id="cs-clear">Limpiar filtros</button></div>';
+      return;
+    }
+    $('cs-toolbar').hidden = false;
+    $('tb-count').textContent = n + ' empresa' + (n === 1 ? ' cubre' : 's cubren') + ' esta ruta';
+    visibleCount = opts.showAll ? n : Math.min(PAGE, n);
+    paint();
+  }
+  $('cs-form').addEventListener('submit', function(ev){ ev.preventDefault(); runSearch(); });
+  $('tb-sort').addEventListener('change', function(){
+    sortMode = this.value;
+    paint();
+  });
+  $('cs-resultados').addEventListener('click', function(e){
+    if(e.target && e.target.id === 'cs-clear'){
+      ['cs-origen','cs-destino','cs-carga','cs-motriz','cs-unidad','cs-modalidad'].forEach(function(id){ $(id).value = ''; });
+      refreshUnitSelects();
+      resetResultsUI('');
+      $('cs-origen').focus();
+      return;
+    }
+    var more = e.target && e.target.id === 'cs-more' ? e.target : null;
+    if(more){
+      visibleCount += PAGE;
+      paint();
+    }
+  });
+  $('cs-swap').addEventListener('click', function(){
+    var o = $('cs-origen'), d = $('cs-destino'), t = o.value;
+    o.value = d.value; d.value = t;
+  });
+
+  /* ---------- Registro ---------- */
+  $('reg-form').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var nombre = $('reg-nombre').value.trim(),
+        rfc = $('reg-rfc').value.trim().toUpperCase().replace(/[\s-]/g,''),
+        anio = $('reg-anio').value.trim(),
+        flota = $('reg-flota').value.trim(),
+        base = $('reg-base').value,
+        desc = $('reg-desc').value.trim(),
+        contacto = $('reg-contacto').value.trim(),
+        tel = $('reg-tel').value.trim(),
+        mail = $('reg-mail').value.trim(),
+        cob = getChecked('reg-cobertura'),
+        carga = getChecked('reg-carga'),
+        motriz = getChecked('reg-motriz'),
+        unidad = getChecked('reg-unidad'),
+        mod = getChecked('reg-modalidad'),
+        servicios = getChecked('reg-servicios'),
+        err = $('reg-error'), success = $('reg-success');
+    function fail(msg, id){ err.textContent = msg; success.style.display = 'none'; if(id){ $(id).focus(); } }
+    if(!nombre){ return fail('Escribe la razón social o nombre comercial.', 'reg-nombre'); }
+    var dup = empresas.some(function(e){ return e.n.trim().toLowerCase() === nombre.toLowerCase(); });
+    if(dup){ return fail('Ya existe una empresa registrada con ese nombre.', 'reg-nombre'); }
+    if(!/^[A-ZÑ&]{3,4}\d{6}[A-Z\d]{3}$/.test(rfc)){ return fail('Escribe un RFC válido (12 o 13 caracteres, ej. TPA950211AB1).', 'reg-rfc'); }
+    var anioN = parseInt(anio, 10);
+    if(!anioN || anioN < 1900 || anioN > 2026){ return fail('El año de fundación debe estar entre 1900 y 2026.', 'reg-anio'); }
+    var flotaN = parseInt(flota, 10);
+    if(!flotaN || flotaN < 1){ return fail('Indica cuántas unidades componen tu flota (mínimo 1).', 'reg-flota'); }
+    if(!base){ return fail('Selecciona tu base principal de operación.', 'reg-base'); }
+    var baseEstado = CITY_ESTADO[base];
+    if(baseEstado && cob.indexOf(baseEstado) === -1){ cob.unshift(baseEstado); }
+    if(cob.length < 1){ return fail('Selecciona al menos un estado de cobertura.'); }
+    if(carga.length < 1){ return fail('Selecciona al menos un tipo de carga.'); }
+    if(motriz.length < 1){ return fail('Selecciona al menos una unidad motriz.'); }
+    if(mod.length < 1){ return fail('Selecciona al menos una modalidad de servicio.'); }
+    if(!contacto){ return fail('Escribe el nombre de la persona de contacto.', 'reg-contacto'); }
+    if(digits(tel).length !== 10){ return fail('El teléfono debe tener 10 dígitos (formato nacional).', 'reg-tel'); }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)){ return fail('Escribe un correo válido, por ejemplo contacto@empresa.mx.', 'reg-mail'); }
+    err.textContent = '';
+    var emp = {n:nombre, cob:cob, r:null, carga:carga, motriz:motriz, unidad:unidad, mod:mod, tel:tel, mail:mail,
+               esp: desc || ('Con base principal en '+base+' desde '+anioN+'; atiende '+contacto.split(' ')[0]+'.'),
+               refs:0, fleet:flotaN, since:anioN, home:base, feats:servicios, rfc:rfc, contacto:contacto};
+    empresas.push(emp);
+    lastRegistered = emp;
+    $('reg-success-name').textContent = nombre;
+    success.style.display = 'block';
+    ['reg-nombre','reg-rfc','reg-anio','reg-flota','reg-desc','reg-contacto','reg-tel','reg-mail'].forEach(function(id){ $(id).value = ''; });
+    $('reg-base').value = '';
+    document.querySelectorAll('#reg-form input[type=checkbox]:checked').forEach(function(i){
+      i.checked = false; i.closest('.check-item').classList.remove('checked');
+    });
+    success.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'nearest'});
+  });
+  $('reg-view').addEventListener('click', function(){
+    if(!lastRegistered){ return; }
+    $('cs-origen').value = lastRegistered.cob[0];
+    $('cs-destino').value = lastRegistered.cob[1] || lastRegistered.cob[0];
+    $('cs-carga').value = lastRegistered.carga[0];
+    refreshUnitSelects();
+    $('cs-motriz').value = '';
+    $('cs-unidad').value = '';
+    $('cs-modalidad').value = '';
+    runSearch({showAll:true});
+    document.getElementById('buscador').scrollIntoView({behavior: reduced ? 'auto' : 'smooth'});
+  });
+
+  /* ---------- FAQ ---------- */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.faq-item'), open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* ---------- Nav: menú móvil, dropdown y scroll-spy ---------- */
+  var burger = $('burger'), panel = $('m-panel');
+  burger.addEventListener('click', function(){
+    var open = panel.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  });
+  panel.addEventListener('click', function(e){
+    if(e.target === panel || e.target.closest('a')){
+      panel.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+  var sub = $('nav-sub'), subBtn = $('nav-sub-btn');
+  subBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = sub.classList.toggle('open');
+    subBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('click', function(e){
+    if(!sub.contains(e.target)){ sub.classList.remove('open'); subBtn.setAttribute('aria-expanded','false'); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      sub.classList.remove('open'); subBtn.setAttribute('aria-expanded','false');
+      panel.classList.remove('open'); burger.setAttribute('aria-expanded','false');
+    }
+  });
+  sub.querySelectorAll('.sub a').forEach(function(a){
+    a.addEventListener('click', function(){ sub.classList.remove('open'); subBtn.setAttribute('aria-expanded','false'); });
+  });
+  if('IntersectionObserver' in window){
+    var spyLinks = {};
+    document.querySelectorAll('.nav-link[data-spy]').forEach(function(a){ spyLinks[a.getAttribute('data-spy')] = a; });
+    var spyObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          Object.keys(spyLinks).forEach(function(k){ spyLinks[k].classList.remove('act'); });
+          var link = spyLinks[en.target.id];
+          if(link){ link.classList.add('act'); }
+        }
+      });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    ['cobertura','registro','faq'].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el){ spyObs.observe(el); }
+    });
+  }
+
+  /* ---------- Cobertura: corredores y chips de ciudad ---------- */
+  document.querySelectorAll('.corr-card').forEach(function(card){
+    function activate(){
+      document.querySelectorAll('.corr-card').forEach(function(c){ c.classList.remove('on'); });
+      document.querySelectorAll('.corr-path').forEach(function(p){ p.classList.remove('hi'); });
+      card.classList.add('on');
+      var path = document.getElementById(card.getAttribute('data-path'));
+      if(path){ path.classList.add('hi'); }
+    }
+    card.addEventListener('click', activate);
+    card.addEventListener('mouseenter', activate);
+  });
+  (function(){
+    var wrap = $('city-chips'), html = '';
+    ciudades.forEach(function(c){ html += '<button type="button" class="city-chip">'+esc(c)+'</button>'; });
+    wrap.innerHTML = html;
+    wrap.addEventListener('click', function(e){
+      var b = e.target.closest('.city-chip');
+      if(!b){ return; }
+      $('cs-origen').value = CITY_ESTADO[b.textContent] || '';
+      document.getElementById('buscador').scrollIntoView({behavior: reduced ? 'auto' : 'smooth'});
+      window.setTimeout(function(){ $('cs-destino').focus(); }, reduced ? 0 : 450);
+    });
+  })();
+
+  /* ---------- Rutas más buscadas (hero) ---------- */
+  var hot = document.getElementById('hot-routes');
+  if(hot){
+    hot.addEventListener('click', function(e){
+      var b = e.target.closest('.hr-row');
+      if(!b){ return; }
+      $('cs-origen').value = b.getAttribute('data-o');
+      $('cs-destino').value = b.getAttribute('data-d');
+      document.getElementById('buscador').scrollIntoView({behavior: reduced ? 'auto' : 'smooth'});
+      window.setTimeout(function(){ $('cs-carga').focus(); }, reduced ? 0 : 450);
+    });
+  }
+
+  /* ---------- Estadísticas vivas de la red ---------- */
+  (function(){
+    var vals = empresas.filter(function(e){ return typeof e.r === 'number'; }).map(function(e){ return e.r; });
+    var avg = vals.reduce(function(a,b){ return a+b; }, 0) / vals.length;
+    var el = document.getElementById('stat-avg');
+    if(el){ el.setAttribute('data-count', avg.toFixed(1)); el.textContent = fmt(avg, 1); }
+  })();
+  window.CS = { empresas: empresas, ciudades: ciudades, cargas: cargas, ESTADOS: ESTADOS, MOTRIZ_POR_CARGA: MOTRIZ_POR_CARGA };
+
+  /* ---------- Reveals y contadores ---------- */
+  var reveals = document.querySelectorAll('[data-reveal]');
+  if(!reduced && 'IntersectionObserver' in window){
+    var rObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); rObs.unobserve(en.target); }
+      });
+    }, {threshold:0, rootMargin:'0px 0px -48px 0px'});
+    var vh = window.innerHeight;
+    reveals.forEach(function(el){
+      el.classList.add('rv');
+      if(el.getBoundingClientRect().top < vh * .92){ el.classList.add('in'); }
+      else { rObs.observe(el); }
+    });
+  }
+  var counters = document.querySelectorAll('[data-count]');
+  if(!reduced && 'IntersectionObserver' in window){
+    var cObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting){ return; }
+        cObs.unobserve(en.target);
+        var el = en.target,
+            target = parseFloat(el.getAttribute('data-count')),
+            dec = parseInt(el.getAttribute('data-dec') || '0', 10),
+            dur = parseInt(el.getAttribute('data-dur') || '1300', 10),
+            t0 = null;
+        function step(ts){
+          if(t0 === null){ t0 = ts; }
+          var p = Math.min((ts - t0) / dur, 1),
+              eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = fmt(target * eased, dec);
+          if(p < 1){ window.requestAnimationFrame(step); }
+          else { el.textContent = fmt(target, dec); }
+        }
+        window.requestAnimationFrame(step);
+      });
+    }, {threshold:.6});
+    counters.forEach(function(el){ cObs.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
